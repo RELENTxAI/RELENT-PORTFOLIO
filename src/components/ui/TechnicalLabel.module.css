@@ -1,0 +1,57 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.color-primary {
+  color: var(--color-primary-bright);
+}
+
+.color-muted {
+  color: var(--color-text-muted);
+}
+
+.color-default {
+  color: var(--color-text-secondary);
+}
+
+.indicator {
+  display: inline-block;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-xs);
+  box-shadow: 0 0 6px var(--color-primary);
+}
+
+.dot-pulse {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-xs);
+  box-shadow: 0 0 8px var(--color-primary);
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}

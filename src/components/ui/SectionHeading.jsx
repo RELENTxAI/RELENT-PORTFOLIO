@@ -1,0 +1,41 @@
+import React from 'react';
+import TechnicalLabel from './TechnicalLabel';
+import styles from './SectionHeading.module.css';
+
+export const SectionHeading = ({
+  eyebrow = null,
+  title,
+  titleAccent = null,
+  description = null,
+  index = null,
+  showRule = false,
+  className = '',
+  as: Component = 'div',
+  ...rest
+}) => {
+  return (
+    <Component className={`${styles.wrapper} ${className}`.trim()} {...rest}>
+      <div className={styles.headerRow}>
+        {eyebrow && (
+          <div className={styles.eyebrowGroup}>
+            <TechnicalLabel indicator="slash" color="primary">
+              {eyebrow}
+            </TechnicalLabel>
+          </div>
+        )}
+        {index && <span className={styles.indexTag}>// {index}</span>}
+      </div>
+
+      <h2 className={styles.title}>
+        {title}
+        {titleAccent && <span className={styles.titleAccent}> {titleAccent}</span>}
+      </h2>
+
+      {description && <p className={styles.description}>{description}</p>}
+
+      {showRule && <div className={styles.rule} aria-hidden="true" />}
+    </Component>
+  );
+};
+
+export default SectionHeading;

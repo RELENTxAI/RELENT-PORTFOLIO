@@ -1,0 +1,97 @@
+.frame {
+  position: relative;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-elevated);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.accentBorder {
+  border-color: var(--color-accent-border);
+  box-shadow: 0 0 20px var(--color-primary-glow-subtle);
+}
+
+.interactive:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 25px var(--color-primary-glow-subtle);
+}
+
+/* Corner Marks */
+.cornerMarkTL,
+.cornerMarkTR,
+.cornerMarkBL,
+.cornerMarkBR {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cornerMarkTL {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--color-primary);
+  border-left: 2px solid var(--color-primary);
+}
+
+.cornerMarkTR {
+  top: -1px;
+  right: -1px;
+  border-top: 2px solid var(--color-primary);
+  border-right: 2px solid var(--color-primary);
+}
+
+.cornerMarkBL {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 2px solid var(--color-primary);
+  border-left: 2px solid var(--color-primary);
+}
+
+.cornerMarkBR {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--color-primary);
+  border-right: 2px solid var(--color-primary);
+}
+
+/* Header & Footer Meta Strips */
+.metaHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.015);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.metaFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.015);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.content {
+  position: relative;
+  padding: var(--space-6);
+}
+
+.flush {
+  padding: 0;
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: var(--space-4);
+  }
+}
