@@ -1,0 +1,193 @@
+.portraitContainer {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* Atmospheric Amber Back-Aura */
+.amberBackglow {
+  position: absolute;
+  width: 140%;
+  height: 140%;
+  top: -20%;
+  left: -20%;
+  background: radial-gradient(
+    circle at 50% 40%,
+    rgba(255, 106, 0, 0.22) 0%,
+    rgba(255, 106, 0, 0.08) 35%,
+    transparent 65%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Celestial / Planetary Crescent Arc Motif */
+.crescentArc {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 138, 36, 0.5);
+  box-shadow: 0 0 25px rgba(255, 106, 0, 0.4), inset 0 0 25px rgba(255, 106, 0, 0.2);
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 2;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 65%, 0% 65%);
+}
+
+.crescentInnerGlow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(255, 106, 0, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Halftone Raster Pattern Overlay */
+.halftoneOverlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 4px 4px;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.85;
+}
+
+/* Scanline Ambient Texture */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.3) 0px,
+    rgba(0, 0, 0, 0.3) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.6;
+}
+
+/* Actual Portrait Image (When Provided) */
+.realImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(100%) contrast(150%) brightness(95%);
+  z-index: 3;
+}
+
+/* Placeholder Silhouette & Graphic Composition */
+.placeholderCanvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  z-index: 3;
+  padding-bottom: var(--space-8);
+}
+
+.silhouetteWrapper {
+  position: relative;
+  width: 220px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.silhouetteGraphic {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 15px rgba(255, 106, 0, 0.25));
+}
+
+.placeholderNotice {
+  position: absolute;
+  bottom: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  background: rgba(11, 11, 11, 0.85);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-primary-bright);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  z-index: 6;
+  backdrop-filter: blur(8px);
+}
+
+/* HUD Precision Corner Markers */
+.cornerTL,
+.cornerTR,
+.cornerBL,
+.cornerBR {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.cornerTL {
+  top: 0;
+  left: 0;
+  border-top: 2px solid var(--color-primary);
+  border-left: 2px solid var(--color-primary);
+}
+
+.cornerTR {
+  top: 0;
+  right: 0;
+  border-top: 2px solid var(--color-primary);
+  border-right: 2px solid var(--color-primary);
+}
+
+.cornerBL {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid var(--color-primary);
+  border-left: 2px solid var(--color-primary);
+}
+
+.cornerBR {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid var(--color-primary);
+  border-right: 2px solid var(--color-primary);
+}
+
+@media (max-width: 640px) {
+  .portraitContainer {
+    max-width: 320px;
+  }
+  .crescentArc {
+    width: 240px;
+    height: 240px;
+  }
+}

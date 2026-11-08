@@ -1,0 +1,666 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  ArrowRight, 
+  Smartphone, 
+  Terminal, 
+  FolderGit2, 
+  Mail, 
+  MapPin, 
+  ExternalLink,
+  ChevronDown,
+  Layers,
+  Cpu,
+  Lock,
+  Send,
+  Check
+} from 'lucide-react';
+
+import Container from '../components/layout/Container';
+import Grid from '../components/layout/Grid';
+import Navbar from '../components/layout/Navbar';
+import Footer from '../components/layout/Footer';
+
+import HUDFrame from '../components/ui/HUDFrame';
+import SectionHeading from '../components/ui/SectionHeading';
+import Button from '../components/ui/Button';
+import TechnicalLabel from '../components/ui/TechnicalLabel';
+import StatusIndicator from '../components/ui/StatusIndicator';
+import Card from '../components/ui/Card';
+import HalftonePortrait from '../components/ui/HalftonePortrait';
+import CircularDial from '../components/ui/CircularDial';
+
+import siteConfig from '../data/siteConfig';
+import projectsData from '../data/projectsData';
+import appsData from '../data/appsData';
+import skillsData from '../data/skillsData';
+
+import styles from './Home.module.css';
+
+const HOME_NAV_ITEMS = [
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'skills', label: 'Skills', href: '#skills' },
+  { id: 'projects', label: 'Projects', href: '#projects' },
+  { id: 'apps', label: 'Apps', href: '#apps' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
+];
+
+export const Home = ({ onOpenFoundationPreview }) => {
+  const [activeSection, setActiveSection] = useState('home');
+  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [contactName, setContactName] = useState('');
+  const [contactEmail, setContactEmail] = useState('');
+  const [contactMessage, setContactMessage] = useState('');
+
+  // ScrollSpy via IntersectionObserver
+  useEffect(() => {
+    const sectionIds = ['home', 'about', 'skills', 'projects', 'apps', 'contact'];
+    const observers = [];
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveSection(id);
+            }
+          });
+        },
+        { rootMargin: '-20% 0px -60% 0px', threshold: 0 }
+      );
+
+      observer.observe(el);
+      observers.push(observer);
+    });
+
+    return () => {
+      observers.forEach((obs) => obs.disconnect());
+    };
+  }, []);
+
+  const handleContactSubmit = (e) => {
+    e.preventDefault();
+    if (!contactEmail || !contactMessage) return;
+
+    // Direct mailto dispatch to ensure real, transparent operation without mock backends
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${contactName || 'Visitor'}`);
+    const body = encodeURIComponent(`${contactMessage}\n\nFrom: ${contactName} (${contactEmail})`);
+    window.location.href = `mailto:${siteConfig.contact.email}?subject=${subject}&body=${body}`;
+
+    setFormSubmitted(true);
+    setTimeout(() => setFormSubmitted(false), 5000);
+  };
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+      setActiveSection(id);
+    }
+  };
+
+  return (
+    <div className={styles.page}>
+      <Navbar
+        items={HOME_NAV_ITEMS}
+        activeSection={activeSection}
+        onSelectSection={setActiveSection}
+      />
+
+      <main className={styles.main}>
+        {/* ========================================================= */}
+        {/* SECTION 1: HERO UNIT                                     */}
+        {/* ========================================================= */}
+        <section id="home" className={styles.heroSection}>
+          <Container size="default">
+            <div className={styles.heroGrid}>
+              {/* Left Column: Identity, Roles & CTA */}
+              <div className={styles.heroLeft}>
+                <div className={styles.heroTaglineRow}>
+                  <TechnicalLabel indicator="pulse" color="primary">
+                    CREATOR PORTFOLIO // SYSTEM ACTIVE
+                  </TechnicalLabel>
+                </div>
+
+                <div>
+                  <h1 className={styles.heroTitle}>
+                    RUDRA <br />
+                    <span className={styles.titlePrakash}>PRAKASH</span>
+                  </h1>
+                  <p className={styles.heroRole}>{siteConfig.roleHeadline}</p>
+                </div>
+
+                <p className={styles.heroMission}>
+                  "{siteConfig.tagline}"
+                </p>
+
+                <div className={styles.heroButtons}>
+                  <Button
+                    variant="primary"
+                    rightIcon={<ArrowRight size={16} />}
+                    onClick={() => scrollToSection('projects')}
+                  >
+                    Explore Projects
+                  </Button>
+
+                  <Button
+                    variant="secondary"
+                    rightIcon={<Smartphone size={16} />}
+                    onClick={() => scrollToSection('apps')}
+                  >
+                    My Apps Store
+                  </Button>
+                </div>
+
+                <div className={styles.heroMetaStrip}>
+                  <div className={styles.metaItem}>
+                    <Terminal size={14} aria-hidden="true" />
+                    <span>SYS.VER // 2.0</span>
+                  </div>
+                  <div className={styles.metaItem}>
+                    <Cpu size={14} aria-hidden="true" />
+                    <span>PLATFORM // WEB + ANDROID</span>
+                  </div>
+                  {onOpenFoundationPreview && (
+                    <button
+                      type="button"
+                      onClick={onOpenFoundationPreview}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        color: 'var(--color-primary-bright)',
+                        cursor: 'pointer',
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: 'var(--text-xs)',
+                        textDecoration: 'underline'
+                      }}
+                    >
+                      [VIEW PHASE 1 SPECS]
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Right Column: Monochrome Halftone Portrait Treatment */}
+              <div className={styles.heroRight}>
+                <HalftonePortrait
+                  imageSrc={siteConfig.portraitImage}
+                  alt="Rudra Prakash - Creator & Developer"
+                />
+
+                {/* Configured Quote HUD Card (Gracefully Hidden if null) */}
+                {siteConfig.quote && (
+                  <HUDFrame cornerMarks={false} className={styles.heroAsideCard}>
+                    <p style={{ fontStyle: 'italic', fontSize: 'var(--text-sm)', color: 'var(--color-text-primary)' }}>
+                      "{siteConfig.quote}"
+                    </p>
+                    <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-primary-bright)', display: 'block', marginTop: 'var(--space-2)' }}>
+                      — {siteConfig.name}
+                    </span>
+                  </HUDFrame>
+                )}
+              </div>
+            </div>
+
+            <div className={styles.scrollDownIndicator} aria-hidden="true">
+              <ChevronDown size={14} />
+              <span>SCROLL DOWN</span>
+            </div>
+          </Container>
+        </section>
+
+        {/* ========================================================= */}
+        {/* SECTION 2: ABOUT / WHO AM I? (BENTO MODULE)              */}
+        {/* ========================================================= */}
+        <section id="about" className={styles.section}>
+          <Container size="default">
+            <SectionHeading
+              eyebrow="CREATOR PROFILE"
+              index="01"
+              title="Who Am I?"
+              titleAccent="// Identity & Mission"
+              description="Personal profile, engineering philosophy, and creative trajectory."
+              showRule
+            />
+
+            <div className={styles.introGrid}>
+              <HUDFrame
+                label="ABOUT // RUDRA PRAKASH"
+                headerMeta="STATUS // INDEPENDENT CREATOR"
+                cornerMarks
+                interactive
+                className={styles.introTextCard}
+              >
+                <div>
+                  <p className={styles.introLead}>
+                    {siteConfig.bio}
+                  </p>
+                  <p className={styles.introSub} style={{ marginTop: 'var(--space-4)' }}>
+                    My work is driven by the conviction that modern software engineering and artificial intelligence can drastically simplify complex creative workflows.
+                  </p>
+                </div>
+
+                <div style={{ display: 'flex', gap: 'var(--space-4)', flexWrap: 'wrap', marginTop: 'var(--space-6)' }}>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    rightIcon={<ArrowRight size={14} />}
+                    onClick={() => scrollToSection('skills')}
+                  >
+                    View Technical Focus
+                  </Button>
+                </div>
+              </HUDFrame>
+
+              <HUDFrame
+                label="PHILOSOPHY // CORE METRIC"
+                cornerMarks
+                className={styles.introAsideCard}
+              >
+                <CircularDial label="Creative" subLabel="Engineering" />
+                <p style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)', maxWidth: '240px' }}>
+                  Merging high-contrast HUD design systems with scalable computational tools.
+                </p>
+              </HUDFrame>
+            </div>
+          </Container>
+        </section>
+
+        {/* ========================================================= */}
+        {/* SECTION 3: TECH & SKILLS FOCUS                           */}
+        {/* ========================================================= */}
+        <section id="skills" className={styles.section}>
+          <Container size="default">
+            <SectionHeading
+              eyebrow="DOMAIN CAPABILITIES"
+              index="02"
+              title="Tech Focus"
+              titleAccent="& Engineering Domains"
+              description="Core technical concentrations without subjective percentage ratings."
+              showRule
+            />
+
+            <div className={styles.skillsGrid}>
+              {skillsData.map((domain) => (
+                <Card
+                  key={domain.id}
+                  title={domain.category}
+                  headerAction={<TechnicalLabel indicator="slash">DOMAIN</TechnicalLabel>}
+                  hoverable
+                >
+                  <div className={styles.skillDomainCard}>
+                    <p className={styles.domainDesc}>{domain.description}</p>
+                    <div className={styles.toolChips}>
+                      {domain.tools.map((tool) => (
+                        <span key={tool} className={styles.toolChip}>
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        {/* ========================================================= */}
+        {/* SECTION 4: FEATURED PROJECTS                             */}
+        {/* ========================================================= */}
+        <section id="projects" className={styles.section}>
+          <Container size="default">
+            <SectionHeading
+              eyebrow="PORTFOLIO HIGHLIGHTS"
+              index="03"
+              title="Featured Projects"
+              titleAccent="& Software Works"
+              description="Current engineering initiatives and technical case studies."
+              showRule
+            />
+
+            <div className={styles.projectsGrid}>
+              {projectsData.map((project) => (
+                <Card
+                  key={project.id}
+                  accent={project.featured}
+                  hoverable
+                >
+                  <div className={styles.projectCard}>
+                    <div>
+                      <div className={styles.projectHeader}>
+                        <div className={styles.projectTitleGroup}>
+                          <h3 className={styles.projectTitle}>{project.title}</h3>
+                          <span className={styles.projectSubtitle}>// {project.subtitle}</span>
+                        </div>
+                        <StatusIndicator status={project.status} />
+                      </div>
+
+                      <p className={styles.projectDesc} style={{ marginTop: 'var(--space-3)' }}>
+                        {project.description}
+                      </p>
+
+                      {project.note && (
+                        <div style={{
+                          marginTop: 'var(--space-3)',
+                          padding: 'var(--space-2) var(--space-3)',
+                          background: 'rgba(255, 255, 255, 0.02)',
+                          borderLeft: '2px solid var(--color-border)',
+                          fontSize: 'var(--text-xs)',
+                          color: 'var(--color-text-muted)'
+                        }}>
+                          {project.note}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className={styles.projectFooter}>
+                      <div className={styles.projectTags}>
+                        {project.tags.map((t) => (
+                          <span key={t} className={styles.projectTag}>
+                            #{t}
+                          </span>
+                        ))}
+                      </div>
+
+                      {project.repoUrl ? (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '4px',
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: 'var(--text-xs)',
+                            color: 'var(--color-primary-bright)'
+                          }}
+                        >
+                          <FolderGit2 size={14} /> Repository <ExternalLink size={12} />
+                        </a>
+                      ) : (
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>
+                          STAGING REPO
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        {/* ========================================================= */}
+        {/* SECTION 5: PERSONAL APP STORE PREVIEW (FEATURING KLYRO)  */}
+        {/* ========================================================= */}
+        <section id="apps" className={styles.section}>
+          <Container size="default">
+            <SectionHeading
+              eyebrow="DISTRIBUTION PLATFORM"
+              index="04"
+              title="Personal App Store"
+              titleAccent="& Android Releases"
+              description="Dedicated sovereign software marketplace. Featured upcoming application: Klyro (AI Video Clipper)."
+              showRule
+            />
+
+            <div className={styles.appsGrid}>
+              {/* Klyro Featured Card */}
+              {appsData.map((app) => (
+                <HUDFrame
+                  key={app.id}
+                  label="FEATURED APPLICATION // IN DEVELOPMENT"
+                  headerMeta="PLATFORM // ANDROID"
+                  cornerMarks
+                  accent
+                  className={styles.klyroHeroCard}
+                >
+                  <div className={styles.appBrandHeader}>
+                    <div className={styles.appIconBox}>
+                      <Smartphone size={28} />
+                    </div>
+                    <div className={styles.appNameGroup}>
+                      <h3 className={styles.appName}>{app.name}</h3>
+                      <span className={styles.appTagline}>{app.tagline}</span>
+                    </div>
+                    <div style={{ marginLeft: 'auto' }}>
+                      <StatusIndicator status="development" label="In Development" />
+                    </div>
+                  </div>
+
+                  <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
+                    {app.description}
+                  </p>
+
+                  <div>
+                    <TechnicalLabel indicator="dot" style={{ marginBottom: 'var(--space-2)' }}>
+                      TARGETED CAPABILITIES
+                    </TechnicalLabel>
+                    <ul className={styles.featureList}>
+                      {app.features.map((feat) => (
+                        <li key={feat} className={styles.featureItem}>
+                          <span className={styles.featureBullet} aria-hidden="true" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className={styles.appActionNotice}>
+                    <strong>Authenticity Specification:</strong> Klyro is currently in pre-release development.
+                    No simulated APK binaries, mock download buttons, or fake user ratings are presented.
+                  </div>
+
+                  <div style={{ display: 'flex', gap: 'var(--space-4)', flexWrap: 'wrap', alignItems: 'center' }}>
+                    <Button variant="secondary" disabled leftIcon={<Lock size={14} />}>
+                      APK Build Coming Soon
+                    </Button>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)' }}>
+                      Target: {app.targetAndroid}
+                    </span>
+                  </div>
+                </HUDFrame>
+              ))}
+
+              {/* Personal App Store Architecture Spec */}
+              <HUDFrame
+                label="MARKETPLACE ARCHITECTURE"
+                cornerMarks
+                className={styles.appArchCard}
+              >
+                <div>
+                  <TechnicalLabel indicator="slash">SOVEREIGN DISTRIBUTION</TechnicalLabel>
+                  <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', marginTop: 'var(--space-3)', lineHeight: 1.6 }}>
+                    The Personal App Store is engineered for direct distribution of Rudra Prakash's verified Android APK packages without third-party gatekeeping.
+                  </p>
+
+                  <div style={{ marginTop: 'var(--space-6)' }}>
+                    <div className={styles.specRow}>
+                      <span className={styles.specKey}>PLATFORM</span>
+                      <span className={styles.specVal}>Android (APK)</span>
+                    </div>
+                    <div className={styles.specRow}>
+                      <span className={styles.specKey}>INTEGRITY CHECK</span>
+                      <span className={styles.specVal}>SHA-256 Checksums</span>
+                    </div>
+                    <div className={styles.specRow}>
+                      <span className={styles.specKey}>DISTRIBUTION PIPELINE</span>
+                      <span className={styles.specVal}>Direct Cloud Storage</span>
+                    </div>
+                    <div className={styles.specRow}>
+                      <span className={styles.specKey}>STORE ENGINE PHASE</span>
+                      <span className={styles.specVal}>Scheduled for Phase 4</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ padding: 'var(--space-3)', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-xs)' }}>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-primary-bright)' }}>
+                    // FUTURE APPS WILL APPEAR HERE AUTOMATICALLY VIA CMS
+                  </span>
+                </div>
+              </HUDFrame>
+            </div>
+          </Container>
+        </section>
+
+        {/* ========================================================= */}
+        {/* SECTION 6: GET IN TOUCH / CREATOR CONTACT                */}
+        {/* ========================================================= */}
+        <section id="contact" className={styles.section}>
+          <Container size="default">
+            <SectionHeading
+              eyebrow="COMMUNICATION CHANNELS"
+              index="05"
+              title="Get In Touch"
+              titleAccent="// Direct Connect"
+              description="Reach out for software inquiries, collaborative projects, or technical consulting."
+              showRule
+            />
+
+            <div className={styles.contactGrid}>
+              {/* Contact Info */}
+              <div className={styles.contactInfoCard}>
+                <HUDFrame label="VERIFIED CHANNELS" cornerMarks>
+                  <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', marginBottom: 'var(--space-4)' }}>
+                    Open for interesting technical opportunities, AI pipelines, and software development collaborations.
+                  </p>
+
+                  <div className={styles.contactChannelList}>
+                    {siteConfig.contact.email && (
+                      <a
+                        href={`mailto:${siteConfig.contact.email}`}
+                        className={styles.contactChannelItem}
+                      >
+                        <Mail size={18} color="var(--color-primary)" />
+                        <div>
+                          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>
+                            PRIMARY EMAIL
+                          </div>
+                          <div style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>
+                            {siteConfig.contact.email}
+                          </div>
+                        </div>
+                      </a>
+                    )}
+
+                    {siteConfig.contact.location && (
+                      <div className={styles.contactChannelItem}>
+                        <MapPin size={18} color="var(--color-primary)" />
+                        <div>
+                          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>
+                            LOCATION
+                          </div>
+                          <div style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>
+                            {siteConfig.contact.location}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {siteConfig.contact.github && (
+                      <a
+                        href={siteConfig.contact.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.contactChannelItem}
+                      >
+                        <FolderGit2 size={18} color="var(--color-primary)" />
+                        <div>
+                          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>
+                            GITHUB PROFILE
+                          </div>
+                          <div style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>
+                            github.com/{siteConfig.handle}
+                          </div>
+                        </div>
+                      </a>
+                    )}
+                  </div>
+                </HUDFrame>
+              </div>
+
+              {/* Direct Mail Dispatch Form */}
+              <HUDFrame label="DISPATCH MESSAGE" cornerMarks interactive className={styles.contactFormCard}>
+                <form onSubmit={handleContactSubmit}>
+                  <div className={styles.formGroup}>
+                    <label htmlFor="contact-name" className={styles.formLabel}>Your Name</label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      className={styles.formInput}
+                      placeholder="e.g. Alex Hunter"
+                      value={contactName}
+                      onChange={(e) => setContactName(e.target.value)}
+                    />
+                  </div>
+
+                  <div className={styles.formGroup} style={{ marginTop: 'var(--space-3)' }}>
+                    <label htmlFor="contact-email" className={styles.formLabel}>Your Email *</label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      className={styles.formInput}
+                      placeholder="name@example.com"
+                      value={contactEmail}
+                      onChange={(e) => setContactEmail(e.target.value)}
+                    />
+                  </div>
+
+                  <div className={styles.formGroup} style={{ marginTop: 'var(--space-3)' }}>
+                    <label htmlFor="contact-message" className={styles.formLabel}>Message *</label>
+                    <textarea
+                      id="contact-message"
+                      required
+                      className={styles.formTextarea}
+                      placeholder="Share details about your project or inquiry..."
+                      value={contactMessage}
+                      onChange={(e) => setContactMessage(e.target.value)}
+                    />
+                  </div>
+
+                  <div style={{ marginTop: 'var(--space-5)' }}>
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      rightIcon={<Send size={14} />}
+                    >
+                      Dispatch Email
+                    </Button>
+                  </div>
+
+                  {formSubmitted && (
+                    <div style={{
+                      marginTop: 'var(--space-3)',
+                      padding: 'var(--space-2) var(--space-3)',
+                      background: 'rgba(16, 185, 129, 0.1)',
+                      border: '1px solid #10B981',
+                      borderRadius: 'var(--radius-xs)',
+                      color: '#10B981',
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: 'var(--text-xs)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 'var(--space-2)'
+                    }}>
+                      <Check size={14} /> Opening your email client to dispatch message.
+                    </div>
+                  )}
+                </form>
+              </HUDFrame>
+            </div>
+          </Container>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Home;
