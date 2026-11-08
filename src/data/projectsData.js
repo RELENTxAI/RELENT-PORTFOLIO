@@ -6,43 +6,43 @@
 
 export const projectsData = [
   {
-    id: 'klyro-engine',
-    title: 'Klyro AI Engine',
-    subtitle: 'Automated Video Segmentation Architecture',
-    description: 'Core machine-learning pipeline for detecting viral hooks, speech-aligned transcriptions, and automated 9:16 vertical video re-framing.',
+    id: 'neural-video-pipeline',
+    title: 'Neural Video Pipeline',
+    subtitle: 'Automated Scene & Audio Segmentation',
+    description: 'High-throughput computational pipeline for automated transcription alignment, audio peak detection, and dynamic 9:16 vertical crop extraction.',
     category: 'AI & Machine Learning',
     status: 'in_development',
     featured: true,
-    tags: ['Python', 'OpenCV', 'PyTorch', 'FFmpeg'],
-    liveUrl: null, // No fake live URL
-    repoUrl: null, // Set when repository is public
-    note: 'In active engineering. Standalone Android app to be published in Personal App Store.'
+    tags: ['Python', 'PyTorch', 'FFmpeg', 'OpenCV'],
+    liveUrl: null,
+    repoUrl: null,
+    note: 'Core segmentation algorithm powering upcoming video automation tools.'
   },
   {
-    id: 'rudra-app-store',
-    title: 'Personal App Distribution Hub',
-    subtitle: 'Sovereign Android APK Marketplace',
-    description: 'High-performance web portal for distributing signed Android APK releases directly to users, featuring automated release notes and hash verification.',
-    category: 'Web Platform',
+    id: 'personal-app-store-platform',
+    title: 'Sovereign APK Distribution',
+    subtitle: 'Private-Admin Android Marketplace',
+    description: 'Autonomous web platform for releasing signed Android APK binaries, release changelogs, and integrity checksums directly to users.',
+    category: 'Web Architecture',
     status: 'in_development',
     featured: true,
     tags: ['React', 'Vite', 'PostgreSQL', 'Object Storage'],
     liveUrl: null,
     repoUrl: 'https://github.com/i7xrudra/RudraPortfolio',
-    note: 'Foundation active. Backend release distribution scheduled for Phase 4.'
+    note: 'Frontend foundation active. Distribution engine and backend release workflows in development.'
   },
   {
-    id: 'project-staging-01',
-    title: 'Digital Workspace Staging',
-    subtitle: 'Upcoming Project Case Study',
-    description: 'Documentation and codebase review in progress for upcoming technical case study publication.',
+    id: 'hud-design-system',
+    title: 'Cinematic HUD Interface',
+    subtitle: 'Futuristic Modular Component System',
+    description: 'Precision black-and-amber UI design system with chamfered geometry, technical coordinate framing, and hardware-accelerated motion.',
     category: 'Creative Technology',
-    status: 'planning',
+    status: 'available',
     featured: false,
-    tags: ['UI/UX', 'Full Stack', 'System Architecture'],
+    tags: ['CSS Modules', 'Design Tokens', 'Accessibility'],
     liveUrl: null,
-    repoUrl: null,
-    note: 'Details will be populated as documentation is finalized.'
+    repoUrl: 'https://github.com/i7xrudra/RudraPortfolio',
+    note: 'Fully documented in the Phase 1 Design System Specification.'
   }
 ];
 

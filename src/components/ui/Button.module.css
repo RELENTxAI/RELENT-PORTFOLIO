@@ -1,4 +1,5 @@
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -10,18 +11,31 @@
   cursor: pointer;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
+  overflow: hidden;
   transition: 
     background-color var(--transition-fast),
     border-color var(--transition-fast),
     color var(--transition-fast),
     box-shadow var(--transition-fast),
-    transform var(--transition-fast);
+    transform 160ms var(--ease-out-expo);
   user-select: none;
   white-space: nowrap;
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: scale(0.97) translateY(1px);
+}
+
+/* Arrow Micro-Interaction */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-fast);
+}
+
+.btn:hover:not(:disabled) .icon:last-child {
+  transform: translateX(3px);
 }
 
 /* Sizes */
@@ -48,12 +62,14 @@
   background-color: var(--color-primary);
   color: var(--color-text-inverse);
   border-color: var(--color-primary-bright);
+  box-shadow: 0 0 12px rgba(255, 106, 0, 0.3);
 }
 
 .variant-primary:hover:not(:disabled) {
   background-color: var(--color-primary-bright);
   color: var(--color-text-inverse);
-  box-shadow: 0 0 24px rgba(255, 106, 0, 0.55);
+  box-shadow: 0 0 28px rgba(255, 106, 0, 0.65), 0 0 45px rgba(255, 138, 36, 0.35);
+  transform: translateY(-2px);
 }
 
 /* Variant: Secondary Outline */
@@ -66,7 +82,8 @@
 .variant-secondary:hover:not(:disabled) {
   border-color: var(--color-primary);
   color: var(--color-primary-bright);
-  box-shadow: 0 0 16px rgba(255, 106, 0, 0.2);
+  box-shadow: 0 0 18px rgba(255, 106, 0, 0.25);
+  transform: translateY(-2px);
 }
 
 /* Variant: Ghost */
@@ -78,7 +95,7 @@
 
 .variant-ghost:hover:not(:disabled) {
   color: var(--color-primary-bright);
-  background-color: rgba(255, 106, 0, 0.06);
+  background-color: rgba(255, 106, 0, 0.08);
 }
 
 /* Disabled State */
@@ -91,13 +108,30 @@
   transform: none !important;
 }
 
-/* Chamfered Pill Accent Option */
+/* Chamfered Pill Option */
 .pill {
   border-radius: var(--radius-pill);
 }
 
-.icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+/* Click Ripple Pulse */
+.ripple {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%) scale(0);
+  animation: rippleEffect 500ms ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleEffect {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(14);
+    opacity: 0;
+  }
 }

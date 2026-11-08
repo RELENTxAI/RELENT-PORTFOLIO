@@ -1,0 +1,106 @@
+.cursorWrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 999999;
+  user-select: none;
+}
+
+/* Central Precision Dot */
+.cursorDot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 120ms ease-out, background-color 150ms ease;
+  box-shadow: 0 0 8px var(--color-primary);
+  pointer-events: none;
+}
+
+/* Outer HUD Reticle Ring */
+.cursorRing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 106, 0, 0.45);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: 
+    width 220ms var(--ease-out-expo),
+    height 220ms var(--ease-out-expo),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+/* Reticle Crosshair Ticks */
+.cursorRing::before,
+.cursorRing::after {
+  content: '';
+  position: absolute;
+  background-color: var(--color-primary);
+  opacity: 0.7;
+  transition: opacity 150ms ease;
+}
+
+.cursorRing::before {
+  top: 50%;
+  left: -4px;
+  right: -4px;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.cursorRing::after {
+  left: 50%;
+  top: -4px;
+  bottom: -4px;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+/* State: Hovering Interactive Element */
+.cursorHover .cursorDot {
+  transform: translate(-50%, -50%) scale(1.6);
+  background-color: var(--color-primary-bright);
+}
+
+.cursorHover .cursorRing {
+  width: 48px;
+  height: 48px;
+  border-color: var(--color-primary);
+  background-color: rgba(255, 106, 0, 0.08);
+  box-shadow: 0 0 20px rgba(255, 106, 0, 0.35);
+}
+
+/* State: Click Ripple Pulse */
+.cursorClick .cursorRing {
+  width: 24px;
+  height: 24px;
+  border-width: 2px;
+  border-color: #FFFFFF;
+  box-shadow: 0 0 25px #FFFFFF;
+}
+
+/* Hidden by default on touch / mobile */
+@media (pointer: coarse), (hover: none) {
+  .cursorWrapper {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursorWrapper {
+    display: none !important;
+  }
+}

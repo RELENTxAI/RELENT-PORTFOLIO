@@ -1,0 +1,40 @@
+.tiltWrapper {
+  position: relative;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  height: 100%;
+}
+
+.tiltInner {
+  position: relative;
+  height: 100%;
+  transition: transform 180ms ease-out, box-shadow 200ms ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Moving Light Reflection Overlay */
+.glareOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: var(--radius-sm);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  z-index: 5;
+}
+
+.tiltWrapper:hover .glareOverlay {
+  opacity: 1;
+}
+
+@media (pointer: coarse), (hover: none), (prefers-reduced-motion: reduce) {
+  .tiltInner {
+    transform: none !important;
+    transition: none !important;
+  }
+  .glareOverlay {
+    display: none !important;
+  }
+}

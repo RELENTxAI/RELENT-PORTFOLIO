@@ -1,0 +1,88 @@
+/**
+ * RUDRA PRAKASH PORTFOLIO & APP STORE
+ * Phase 2.5: Motion Tokens & Standardized Keyframe Animations
+ */
+
+:root {
+  /* Motion Curves */
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Motion Durations */
+  --duration-micro: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 400ms;
+  --duration-cinematic: 800ms;
+  --duration-slow: 1200ms;
+}
+
+/* Cinematic Keyframes */
+@keyframes hudScanlineBeam {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.4;
+  }
+  85% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+@keyframes ambientGlowFloat {
+  0%, 100% {
+    transform: translate(-50%, 0) scale(1);
+    opacity: 0.08;
+  }
+  50% {
+    transform: translate(-48%, 20px) scale(1.08);
+    opacity: 0.14;
+  }
+}
+
+@keyframes pulseGlowAmber {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 106, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 106, 0, 0.65), 0 0 50px rgba(255, 138, 36, 0.25);
+  }
+}
+
+@keyframes textMaskReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes borderDrawHorizontal {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Reduced Motion Mode Override */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

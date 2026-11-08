@@ -4,16 +4,28 @@ import Container from './Container';
 import styles from './Navbar.module.css';
 
 export const Navbar = ({
-  activeSection = 'overview',
+  activeSection = 'home',
   items = [
-    { id: 'overview', label: 'Overview', href: '#overview' },
-    { id: 'components', label: 'Components', href: '#components' },
-    { id: 'status', label: 'App Status', href: '#status' },
-    { id: 'grid', label: 'Responsive Grid', href: '#grid' },
+    { id: 'home', label: 'Home', href: '#home' },
+    { id: 'about', label: 'About', href: '#about' },
+    { id: 'skills', label: 'Skills', href: '#skills' },
+    { id: 'projects', label: 'Projects', href: '#projects' },
+    { id: 'apps', label: 'Apps', href: '#apps' },
+    { id: 'contact', label: 'Contact', href: '#contact' },
   ],
   onSelectSection,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Scroll listener for enhanced header backdrop
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // Close mobile menu on Escape key press
   useEffect(() => {
@@ -54,15 +66,16 @@ export const Navbar = ({
   };
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${isScrolled ? styles.headerScrolled : ''}`}>
       <Container size="default">
         <div className={styles.inner}>
           {/* Brand Identity */}
           <a
-            href="#overview"
+            href="#home"
             className={styles.brand}
             aria-label="Rudra Prakash Home"
-            onClick={() => handleLinkClick('overview')}
+            onClick={() => handleLinkClick('home')}
+            data-cursor="interactive"
           >
             <div className={styles.logoMonogram} aria-hidden="true">
               RP
@@ -85,6 +98,7 @@ export const Navbar = ({
                       className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
                       aria-current={isActive ? 'page' : undefined}
                       onClick={() => handleLinkClick(item.id)}
+                      data-cursor="interactive"
                     >
                       {item.label}
                     </a>
@@ -98,7 +112,7 @@ export const Navbar = ({
           <div className={styles.navActions}>
             <div className={styles.badgePill}>
               <span className={styles.badgeDot} aria-hidden="true" />
-              <span>PHASE 1 // FOUNDATION</span>
+              <span>SYS // OPERATIONAL</span>
             </div>
           </div>
 
@@ -109,6 +123,7 @@ export const Navbar = ({
             onClick={toggleMobileMenu}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
+            data-cursor="interactive"
           >
             {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -125,7 +140,7 @@ export const Navbar = ({
         >
           <div className={styles.badgePill} style={{ marginBottom: 'var(--space-4)' }}>
             <span className={styles.badgeDot} aria-hidden="true" />
-            <span>PHASE 1 // FOUNDATION ACTIVE</span>
+            <span>SYS // ONLINE NAVIGATION</span>
           </div>
           {items.map((item) => {
             const isActive = activeSection === item.id;

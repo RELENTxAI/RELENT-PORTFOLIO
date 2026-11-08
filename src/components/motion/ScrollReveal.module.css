@@ -1,0 +1,38 @@
+.revealContainer {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: 
+    opacity var(--duration-cinematic) var(--ease-out-expo),
+    transform var(--duration-cinematic) var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.revealed {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Direction Variants */
+.direction-fade {
+  transform: none;
+}
+
+.direction-down {
+  transform: translateY(-24px);
+}
+
+.direction-left {
+  transform: translateX(24px);
+}
+
+.direction-right {
+  transform: translateX(-24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revealContainer {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
