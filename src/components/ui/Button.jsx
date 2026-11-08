@@ -12,13 +12,30 @@ export const Button = React.forwardRef(({
   className = '',
   as: Component = 'button',
   type = 'button',
+  onClick,
   ...rest
 }, ref) => {
   const variantClass = styles[`variant-${variant}`] || styles['variant-primary'];
   const sizeClass = styles[`size-${size}`] || styles['size-md'];
   const pillClass = pill ? styles.pill : '';
 
-  const buttonProps = Component === 'button' ? { type, disabled } : { 'aria-disabled': disabled };
+  const handleClick = (e) => {
+    if (disabled) {
+      e.preventDefault();
+      return;
+    }
+    if (onClick) {
+      onClick(e);
+    }
+  };
+
+  const buttonProps = Component === 'button'
+    ? { type, disabled, onClick: handleClick }
+    : {
+        'aria-disabled': disabled,
+        tabIndex: disabled ? -1 : 0,
+        onClick: handleClick,
+      };
 
   return (
     <Component

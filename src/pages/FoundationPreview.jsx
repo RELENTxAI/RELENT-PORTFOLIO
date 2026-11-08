@@ -1,13 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   ArrowRight, 
-  Layers, 
   Terminal, 
-  Smartphone, 
-  ShieldCheck, 
-  Sparkles,
-  CheckCircle2,
-  Sliders
+  Smartphone,
+  Eye,
+  Check
 } from 'lucide-react';
 
 import Container from '../components/layout/Container';
@@ -24,6 +21,14 @@ import Card from '../components/ui/Card';
 
 import styles from './FoundationPreview.module.css';
 
+const NAV_ITEMS = [
+  { id: 'overview', label: 'Overview', href: '#overview' },
+  { id: 'tokens', label: 'Tokens', href: '#tokens' },
+  { id: 'components', label: 'Components', href: '#components' },
+  { id: 'status', label: 'App Status', href: '#status' },
+  { id: 'grid', label: 'Grid', href: '#grid' },
+];
+
 const COLOR_TOKENS = [
   { name: 'Background', value: '#050505', color: '#050505' },
   { name: 'Bg Elevated', value: '#0B0B0B', color: '#0B0B0B' },
@@ -38,10 +43,50 @@ const COLOR_TOKENS = [
 export const FoundationPreview = () => {
   const [activeSection, setActiveSection] = useState('overview');
   const [interactiveCounter, setInteractiveCounter] = useState(0);
+  const [buttonFeedback, setButtonFeedback] = useState('');
+
+  // ScrollSpy using IntersectionObserver to update active section in Navbar
+  useEffect(() => {
+    const sectionIds = ['overview', 'tokens', 'components', 'status', 'grid'];
+    const observers = [];
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveSection(id);
+            }
+          });
+        },
+        { rootMargin: '-20% 0px -60% 0px', threshold: 0 }
+      );
+
+      observer.observe(el);
+      observers.push(observer);
+    });
+
+    return () => {
+      observers.forEach((obs) => obs.disconnect());
+    };
+  }, []);
+
+  const handleTestClick = (name) => {
+    setInteractiveCounter((c) => c + 1);
+    setButtonFeedback(`Triggered ${name} (Count: ${interactiveCounter + 1})`);
+    setTimeout(() => setButtonFeedback(''), 2500);
+  };
 
   return (
     <div className={styles.page}>
-      <Navbar activeSection={activeSection} />
+      <Navbar
+        items={NAV_ITEMS}
+        activeSection={activeSection}
+        onSelectSection={setActiveSection}
+      />
 
       <main className={styles.main}>
         {/* SECTION 1: OVERVIEW & HERO FOUNDATION */}
@@ -88,6 +133,7 @@ export const FoundationPreview = () => {
                     onClick={() => {
                       const el = document.getElementById('tokens');
                       if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      setActiveSection('tokens');
                     }}
                   >
                     View Tokens
@@ -146,26 +192,39 @@ export const FoundationPreview = () => {
                   <div className={styles.buttonRow}>
                     <Button
                       variant="primary"
-                      onClick={() => setInteractiveCounter((c) => c + 1)}
+                      onClick={() => handleTestClick('Primary Amber')}
                     >
-                      Primary Amber ({interactiveCounter})
+                      Primary Amber
                     </Button>
 
                     <Button
                       variant="secondary"
-                      onClick={() => setInteractiveCounter((c) => c + 1)}
+                      onClick={() => handleTestClick('Secondary Outline')}
                     >
                       Secondary Outline
                     </Button>
                   </div>
 
                   <div className={styles.buttonRow}>
-                    <Button variant="ghost">Ghost Button</Button>
-                    <Button variant="primary" disabled>Disabled State</Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => handleTestClick('Ghost Button')}
+                    >
+                      Ghost Button
+                    </Button>
+                    <Button variant="primary" disabled>
+                      Disabled State
+                    </Button>
                   </div>
 
                   <div className={styles.interactiveNotice}>
-                    Interactive test: Clicking buttons increments state counter [{interactiveCounter}]. Focusable with Tab key.
+                    {buttonFeedback ? (
+                      <span style={{ color: 'var(--color-primary-bright)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                        <Check size={14} /> {buttonFeedback}
+                      </span>
+                    ) : (
+                      <span>Interactive test: Clicking buttons fires real verified handlers. Full Tab key focusable.</span>
+                    )}
                   </div>
                 </div>
               </HUDFrame>
