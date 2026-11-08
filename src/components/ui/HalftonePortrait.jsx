@@ -1,4 +1,5 @@
 import React from 'react';
+import TravelingBeam from '../motion/TravelingBeam';
 import styles from './HalftonePortrait.module.css';
 
 export const HalftonePortrait = ({
@@ -17,9 +18,20 @@ export const HalftonePortrait = ({
       {/* Atmospheric Luminous Backglow */}
       <div className={styles.amberBackglow} aria-hidden="true" />
 
+      {/* Orbital Celestial HUD Rings */}
+      <div className={styles.orbitalRingOuter} aria-hidden="true">
+        <span className={styles.orbitalNode} />
+      </div>
+      <div className={styles.orbitalRingInner} aria-hidden="true">
+        <span className={styles.orbitalNode} style={{ top: 'auto', bottom: '-3px' }} />
+      </div>
+
       {/* Celestial Crescent Arc Motif */}
       <div className={styles.crescentArc} aria-hidden="true" />
       <div className={styles.crescentInnerGlow} aria-hidden="true" />
+
+      {/* Perimeter Traveling Light Beam */}
+      <TravelingBeam orientation="horizontal" duration={8} />
 
       {/* Portrait Content */}
       {imageSrc ? (
@@ -42,23 +54,23 @@ export const HalftonePortrait = ({
             >
               <defs>
                 <linearGradient id="bustGrad" x1="100" y1="20" x2="100" y2="260" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#D4D4D4" />
-                  <stop offset="45%" stopColor="#737373" />
-                  <stop offset="100%" stopColor="#171717" />
+                  <stop offset="0%" stopColor="#E5E5E5" />
+                  <stop offset="40%" stopColor="#737373" />
+                  <stop offset="100%" stopColor="#141414" />
                 </linearGradient>
                 <linearGradient id="headGrad" x1="100" y1="25" x2="100" y2="120" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stopColor="#FFFFFF" />
-                  <stop offset="70%" stopColor="#A3A3A3" />
-                  <stop offset="100%" stopColor="#404040" />
+                  <stop offset="65%" stopColor="#A3A3A3" />
+                  <stop offset="100%" stopColor="#383838" />
                 </linearGradient>
               </defs>
 
               {/* Head Silhouette */}
               <ellipse cx="100" cy="70" rx="34" ry="44" fill="url(#headGrad)" />
 
-              {/* Futuristic Visor / Sunglasses Horizon */}
+              {/* Futuristic Visor / Sunglasses Horizon with Amber Neon Streak */}
               <rect x="74" y="62" width="52" height="16" rx="3" fill="#0A0A0A" />
-              <line x1="76" y1="70" x2="124" y2="70" stroke="#FF6A00" strokeWidth="1.5" opacity="0.9" />
+              <line x1="76" y1="70" x2="124" y2="70" stroke="#FF6A00" strokeWidth="1.5" opacity="0.95" />
 
               {/* Neck & Trapezius */}
               <path d="M85 106 L115 106 L124 135 L76 135 Z" fill="#525252" />

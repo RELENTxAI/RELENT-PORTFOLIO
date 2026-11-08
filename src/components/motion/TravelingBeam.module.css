@@ -1,0 +1,43 @@
+.beamContainer {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.horizontal {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+}
+
+.vertical {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+}
+
+.beamLine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 106, 0, 0.2) 30%,
+    rgba(255, 138, 36, 0.95) 50%,
+    rgba(255, 106, 0, 0.2) 70%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 6px var(--color-primary));
+  animation: beamTravelSeam 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beamLine {
+    animation: none !important;
+    display: none !important;
+  }
+}

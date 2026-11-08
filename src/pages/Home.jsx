@@ -28,10 +28,12 @@ import Card from '../components/ui/Card';
 import HalftonePortrait from '../components/ui/HalftonePortrait';
 import CircularDial from '../components/ui/CircularDial';
 
-// Motion Components
+// Motion Components (RUDRA // MOTION SYSTEM)
 import ScrollReveal from '../components/motion/ScrollReveal';
 import TiltCard from '../components/motion/TiltCard';
 import TextScramble from '../components/motion/TextScramble';
+import TravelingBeam from '../components/motion/TravelingBeam';
+import SectionConnector from '../components/motion/SectionConnector';
 
 import siteConfig from '../data/siteConfig';
 import projectsData from '../data/projectsData';
@@ -165,7 +167,7 @@ export const Home = ({ onOpenFoundationPreview }) => {
                 <div className={styles.heroMetaReveal}>
                   <div className={styles.metaItem}>
                     <Terminal size={14} aria-hidden="true" />
-                    <span>SYS.VER // 2.5 MOTION</span>
+                    <span>SYS.VER // ASTRA // MOTION 2.5</span>
                   </div>
                   <div className={styles.metaItem}>
                     <Cpu size={14} aria-hidden="true" />
@@ -192,7 +194,7 @@ export const Home = ({ onOpenFoundationPreview }) => {
                 </div>
               </div>
 
-              {/* Right Column: Monochrome Halftone Portrait Treatment */}
+              {/* Right Column: Monochrome Halftone Portrait with Orbital HUD Rings */}
               <div className={styles.heroRight}>
                 <HalftonePortrait
                   imageSrc={siteConfig.portraitImage}
@@ -215,10 +217,13 @@ export const Home = ({ onOpenFoundationPreview }) => {
 
             <div className={styles.scrollDownIndicator} aria-hidden="true">
               <ChevronDown size={14} />
-              <span>SCROLL DOWN</span>
+              <span>SCROLL TO EXPLORE</span>
             </div>
           </Container>
         </section>
+
+        {/* SECTION CONNECTOR: HERO -> ABOUT */}
+        <SectionConnector tag="STORYLINE // IDENTITY MATRIX" index="01" />
 
         {/* ========================================================= */}
         {/* SECTION 2: ABOUT / WHO AM I? (BENTO MODULE)              */}
@@ -246,6 +251,7 @@ export const Home = ({ onOpenFoundationPreview }) => {
                     interactive
                     className={styles.introTextCard}
                   >
+                    <TravelingBeam orientation="horizontal" duration={7} />
                     <div>
                       <p className={styles.introLead}>
                         {siteConfig.bio}
@@ -286,6 +292,9 @@ export const Home = ({ onOpenFoundationPreview }) => {
             </div>
           </Container>
         </section>
+
+        {/* SECTION CONNECTOR: ABOUT -> SKILLS */}
+        <SectionConnector tag="STORYLINE // DOMAIN INTELLIGENCE" index="02" />
 
         {/* ========================================================= */}
         {/* SECTION 3: TECH & SKILLS FOCUS                           */}
@@ -329,6 +338,9 @@ export const Home = ({ onOpenFoundationPreview }) => {
             </div>
           </Container>
         </section>
+
+        {/* SECTION CONNECTOR: SKILLS -> PROJECTS */}
+        <SectionConnector tag="STORYLINE // REPOSITORY STAGING" index="03" />
 
         {/* ========================================================= */}
         {/* SECTION 4: FEATURED PROJECTS                             */}
@@ -423,6 +435,9 @@ export const Home = ({ onOpenFoundationPreview }) => {
           </Container>
         </section>
 
+        {/* SECTION CONNECTOR: PROJECTS -> APPS */}
+        <SectionConnector tag="STORYLINE // SOVEREIGN RELEASES" index="04" />
+
         {/* ========================================================= */}
         {/* SECTION 5: PERSONAL APP STORE PREVIEW (FEATURING KLYRO)  */}
         {/* ========================================================= */}
@@ -451,6 +466,7 @@ export const Home = ({ onOpenFoundationPreview }) => {
                       accent
                       className={styles.klyroHeroCard}
                     >
+                      <TravelingBeam orientation="horizontal" duration={6} />
                       <div className={styles.appBrandHeader}>
                         <div className={styles.appIdentityGroup}>
                           <div className={styles.appIconBox}>
@@ -546,6 +562,9 @@ export const Home = ({ onOpenFoundationPreview }) => {
           </Container>
         </section>
 
+        {/* SECTION CONNECTOR: APPS -> CONTACT */}
+        <SectionConnector tag="STORYLINE // DIRECT DISPATCH" index="05" />
+
         {/* ========================================================= */}
         {/* SECTION 6: GET IN TOUCH / CREATOR CONTACT                */}
         {/* ========================================================= */}
@@ -629,6 +648,7 @@ export const Home = ({ onOpenFoundationPreview }) => {
               {/* Direct Mail Dispatch Form */}
               <ScrollReveal direction="up" delay={200}>
                 <HUDFrame label="DISPATCH MESSAGE" cornerMarks interactive className={styles.contactFormCard}>
+                  <TravelingBeam orientation="horizontal" duration={9} />
                   <form onSubmit={handleContactSubmit}>
                     <div className={styles.formGroup}>
                       <label htmlFor="contact-name" className={styles.formLabel}>Your Name</label>

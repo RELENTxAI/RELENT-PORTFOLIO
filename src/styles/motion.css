@@ -1,34 +1,111 @@
 /**
- * RUDRA PRAKASH PORTFOLIO & APP STORE
- * Phase 2.5: Motion Tokens & Standardized Keyframe Animations
+ * RUDRA // MOTION SYSTEM
+ * Astra-Inspired Cinematic Motion Tokens & Hardware-Accelerated Keyframes
  */
 
 :root {
-  /* Motion Curves */
-  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Precision Easing Curves */
+  --ease-astra-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-astra-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-astra-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-astra-cinematic: cubic-bezier(0.25, 0.1, 0.25, 1);
 
-  /* Motion Durations */
-  --duration-micro: 150ms;
-  --duration-fast: 250ms;
-  --duration-medium: 400ms;
-  --duration-cinematic: 800ms;
-  --duration-slow: 1200ms;
+  /* Choreographed Timing Scales */
+  --motion-instant: 120ms;
+  --motion-micro: 200ms;
+  --motion-interactive: 320ms;
+  --motion-scene: 650ms;
+  --motion-hero: 900ms;
+  --motion-ambient: 18s;
 }
 
-/* Cinematic Keyframes */
-@keyframes hudScanlineBeam {
+/* 1. Cinematic Mask Text Reveal with Trailing Glow */
+@keyframes astraTextMaskUp {
   0% {
-    transform: translateY(-100%);
+    clip-path: inset(100% 0 0 0);
+    opacity: 0;
+    transform: translateY(32px) scale(0.98);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 2. Optical Light Sweep Over Typography */
+@keyframes astraTextLightSweep {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* 3. Perimeter Traveling Light Tracer */
+@keyframes beamTravelSeam {
+  0% {
+    transform: translateX(-100%);
     opacity: 0;
   }
-  15% {
-    opacity: 0.4;
+  20% {
+    opacity: 1;
   }
-  85% {
-    opacity: 0.4;
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* 4. Orbital Celestial Ring Rotations */
+@keyframes orbitalRotateClockwise {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes orbitalRotateCounterClockwise {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+/* 5. Ambient Atmospheric Bloom */
+@keyframes astraAmbientBreathing {
+  0%, 100% {
+    transform: translate(-50%, -10%) scale(1);
+    opacity: 0.09;
+  }
+  50% {
+    transform: translate(-48%, 15px) scale(1.12);
+    opacity: 0.16;
+  }
+}
+
+/* 6. Precision HUD Scanner Beam */
+@keyframes astraScanBeamPass {
+  0% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.35;
+  }
+  90% {
+    opacity: 0.35;
   }
   100% {
     transform: translateY(100vh);
@@ -36,49 +113,7 @@
   }
 }
 
-@keyframes ambientGlowFloat {
-  0%, 100% {
-    transform: translate(-50%, 0) scale(1);
-    opacity: 0.08;
-  }
-  50% {
-    transform: translate(-48%, 20px) scale(1.08);
-    opacity: 0.14;
-  }
-}
-
-@keyframes pulseGlowAmber {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(255, 106, 0, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(255, 106, 0, 0.65), 0 0 50px rgba(255, 138, 36, 0.25);
-  }
-}
-
-@keyframes textMaskReveal {
-  from {
-    clip-path: inset(0 100% 0 0);
-    opacity: 0;
-    transform: translateX(-15px);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes borderDrawHorizontal {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* Reduced Motion Mode Override */
+/* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
