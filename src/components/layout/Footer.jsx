@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Lock } from 'lucide-react';
 import Container from './Container';
 import styles from './Footer.module.css';
 
@@ -15,7 +15,26 @@ export const Footer = () => {
           <div className={styles.topRow}>
             <div className={styles.brandGroup}>
               <span className={styles.brandName}>RUDRA PRAKASH</span>
-              <span className={styles.brandMotto}>// PERSONAL PORTFOLIO & APP STORE</span>
+              <span className={styles.brandMotto}>// CREATIVE TECHNOLOGY & APPLICATION PLATFORM</span>
+            </div>
+
+            <div className={styles.linkGroup}>
+              <a href="#/privacy" className={styles.footerLink} data-cursor="interactive">
+                Privacy Policy
+              </a>
+              <span className={styles.separator}>•</span>
+              <a href="#/terms" className={styles.footerLink} data-cursor="interactive">
+                Terms of Service
+              </a>
+              <span className={styles.separator}>•</span>
+              <a href="#/preview" className={styles.footerLink} data-cursor="interactive">
+                Specs
+              </a>
+              <span className={styles.separator}>•</span>
+              <a href="#/admin" className={styles.adminLink} data-cursor="interactive" title="Private Administrative Gateway">
+                <Lock size={11} />
+                <span>Admin</span>
+              </a>
             </div>
 
             <button
@@ -23,6 +42,7 @@ export const Footer = () => {
               className={styles.backToTop}
               onClick={scrollToTop}
               aria-label="Scroll back to top"
+              data-cursor="interactive"
             >
               <span>TOP</span>
               <ArrowUp size={14} aria-hidden="true" />
@@ -30,8 +50,8 @@ export const Footer = () => {
           </div>
 
           <div className={styles.bottomRow}>
-            <span>PHASE 1 FOUNDATION PREVIEW</span>
-            <span>DESIGN SYSTEM & REUSABLE HUD PRIMITIVES</span>
+            <span>© 2026 RUDRA PRAKASH. ALL RIGHTS RESERVED.</span>
+            <span className={styles.systemTag}>SYS.VER // ASTRA // MOTION 2.5 // PRODUCTION READY</span>
           </div>
         </div>
       </Container>

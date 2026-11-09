@@ -6,6 +6,8 @@ import ProjectDetail from './pages/ProjectDetail';
 import AppStore from './pages/AppStore';
 import AppDetail from './pages/AppDetail';
 import FoundationPreview from './pages/FoundationPreview';
+import PrivacyPolicy from './pages/legal/PrivacyPolicy';
+import TermsOfService from './pages/legal/TermsOfService';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -39,6 +41,14 @@ const parseHash = (hash) => {
 
   if (clean === 'preview') {
     return { view: 'preview', slug: null, anchor: null };
+  }
+
+  if (clean === 'privacy') {
+    return { view: 'privacy', slug: null, anchor: null };
+  }
+
+  if (clean === 'terms') {
+    return { view: 'terms', slug: null, anchor: null };
   }
 
   if (clean === 'projects') {
@@ -146,6 +156,10 @@ export const AppContent = () => {
         return <AppDetail slug={routeState.slug} onNavigate={navigate} />;
       case 'preview':
         return <FoundationPreview />;
+      case 'privacy':
+        return <PrivacyPolicy onNavigate={navigate} />;
+      case 'terms':
+        return <TermsOfService onNavigate={navigate} />;
       case 'home':
       default:
         return (
