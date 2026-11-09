@@ -106,8 +106,8 @@ export const AppDetail = ({ slug, onNavigate }) => {
           <section className={styles.headerSection}>
             <ScrollReveal direction="up">
               <HUDFrame
-                label={`SOVEREIGN APPLICATION // ${app.platform.toUpperCase()}`}
-                headerMeta={`PACKAGE // ${app.packageId || 'UNASSIGNED'}`}
+                label={`APPLICATION PROFILE // ${app.name.toUpperCase()}`}
+                headerMeta="STATUS // IN DEVELOPMENT"
                 cornerMarks
                 accent={app.slug === 'klyro'}
                 className={styles.headerHUD}
@@ -134,10 +134,10 @@ export const AppDetail = ({ slug, onNavigate }) => {
                       label={app.badgeText || 'In Development'}
                     />
                     <span className={styles.versionMeta}>
-                      Version: {app.currentVersion}
+                      Status: {app.currentVersion}
                     </span>
                     <span className={styles.targetMeta}>
-                      Target: {app.targetAndroid}
+                      Platform: {app.platform}
                     </span>
                   </div>
                 </div>
@@ -152,7 +152,7 @@ export const AppDetail = ({ slug, onNavigate }) => {
                         disabled
                         leftIcon={<Lock size={15} />}
                       >
-                        APK In Development — Download Coming Soon
+                        In Development — Download Not Available
                       </Button>
                     ) : (
                       <Button
@@ -161,7 +161,7 @@ export const AppDetail = ({ slug, onNavigate }) => {
                         leftIcon={<Download size={16} />}
                         onClick={() => window.open(app.downloadUrl, '_blank')}
                       >
-                        Download Official Signed APK
+                        Download Official Build
                       </Button>
                     )}
                   </div>
@@ -169,9 +169,7 @@ export const AppDetail = ({ slug, onNavigate }) => {
                   <div className={styles.authenticityBadge}>
                     <ShieldCheck size={16} className={styles.shieldIcon} />
                     <span>
-                      {isDevelopment
-                        ? 'Pre-release software. No fake download numbers or artificial star ratings.'
-                        : 'Official signed release with cryptographic SHA-256 verification.'}
+                      Application in development. No mock download files or fake ratings are presented.
                     </span>
                   </div>
                 </div>
@@ -281,30 +279,13 @@ export const AppDetail = ({ slug, onNavigate }) => {
                     </div>
                   </div>
 
-                  {/* Cryptographic Integrity */}
+                  {/* Authenticity & Verification Standard */}
                   <div className={styles.sidebarSection}>
-                    <span className={styles.metaLabel}>INTEGRITY & TAMPER CHECK</span>
-                    <div className={styles.checksumBox}>
-                      <span className={styles.checksumKey}>SHA-256 CHECKSUM</span>
-                      <code className={styles.checksumVal}>
-                        {app.sha256Checksum || 'Generated upon verified build release'}
-                      </code>
-                    </div>
+                    <span className={styles.metaLabel}>AUTHENTICITY STANDARD</span>
                     <p className={styles.securityText}>
                       {app.securityNotice ||
-                        'Official builds are signed with author certificate for direct Android verification.'}
+                        'Official release details and package information will be published when verified builds are finalized.'}
                     </p>
-                  </div>
-
-                  {/* Sideloading Instructions */}
-                  <div className={styles.sidebarSection}>
-                    <span className={styles.metaLabel}>DIRECT SIDELOAD GUIDE</span>
-                    <ol className={styles.installSteps}>
-                      <li>Download the signed APK directly from this page when available.</li>
-                      <li>In Android Settings, allow installation from your browser or file manager.</li>
-                      <li>Verify the SHA-256 checksum against this page to guarantee binary authenticity.</li>
-                      <li>Launch the app with zero advertising or intrusive telemetry.</li>
-                    </ol>
                   </div>
 
                   {/* Pre-release Roadmap Note */}

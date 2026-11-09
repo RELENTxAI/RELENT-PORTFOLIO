@@ -362,58 +362,45 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
                 eyebrow="PORTFOLIO HIGHLIGHTS"
                 index="03"
                 title="Featured Projects"
-                titleAccent="& Software Works"
+                titleAccent="& Case Studies"
                 description="Current engineering initiatives and technical case studies."
                 showRule
               />
             </ScrollReveal>
 
-            <div className={styles.projectsGrid}>
-              {projectsData.map((project, idx) => (
-                <ScrollReveal key={project.id} direction="up" delay={idx * 100}>
-                  <TiltCard>
-                    <Card
-                      accent={project.featured}
-                      hoverable
-                    >
-                      <div className={styles.projectCard}>
-                        <div>
-                          <div className={styles.projectHeader}>
-                            <div className={styles.projectTitleGroup}>
-                              <h3 className={styles.projectTitle}>{project.title}</h3>
-                              <span className={styles.projectSubtitle}>// {project.subtitle}</span>
+            {projectsData.length > 0 ? (
+              <div className={styles.projectsGrid}>
+                {projectsData.map((project, idx) => (
+                  <ScrollReveal key={project.id} direction="up" delay={idx * 100}>
+                    <TiltCard>
+                      <Card
+                        accent={project.featured}
+                        hoverable
+                      >
+                        <div className={styles.projectCard}>
+                          <div>
+                            <div className={styles.projectHeader}>
+                              <div className={styles.projectTitleGroup}>
+                                <h3 className={styles.projectTitle}>{project.title}</h3>
+                                <span className={styles.projectSubtitle}>// {project.subtitle}</span>
+                              </div>
+                              <StatusIndicator status={project.status} />
                             </div>
-                            <StatusIndicator status={project.status} />
+
+                            <p className={styles.projectDesc} style={{ marginTop: 'var(--space-3)' }}>
+                              {project.shortDescription || project.description}
+                            </p>
                           </div>
 
-                          <p className={styles.projectDesc} style={{ marginTop: 'var(--space-3)' }}>
-                            {project.description}
-                          </p>
-
-                          {project.note && (
-                            <div style={{
-                              marginTop: 'var(--space-3)',
-                              padding: 'var(--space-2) var(--space-3)',
-                              background: 'rgba(255, 255, 255, 0.02)',
-                              borderLeft: '2px solid var(--color-border)',
-                              fontSize: 'var(--text-xs)',
-                              color: 'var(--color-text-muted)'
-                            }}>
-                              {project.note}
+                          <div className={styles.projectFooter}>
+                            <div className={styles.projectTags}>
+                              {(project.tags || []).map((t) => (
+                                <span key={t} className={styles.projectTag}>
+                                  #{t}
+                                </span>
+                              ))}
                             </div>
-                          )}
-                        </div>
 
-                        <div className={styles.projectFooter}>
-                          <div className={styles.projectTags}>
-                            {project.tags.map((t) => (
-                              <span key={t} className={styles.projectTag}>
-                                #{t}
-                              </span>
-                            ))}
-                          </div>
-
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
                             <a
                               href={`#/projects/${project.slug}`}
                               onClick={(e) => {
@@ -434,44 +421,43 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
                             >
                               View Details <ArrowRight size={12} />
                             </a>
-
-                            {project.repoUrl ? (
-                              <a
-                                href={project.repoUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={{
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '4px',
-                                  fontFamily: 'var(--font-mono)',
-                                  fontSize: 'var(--text-xs)',
-                                  color: 'var(--color-text-muted)'
-                                }}
-                                data-cursor="interactive"
-                              >
-                                <FolderGit2 size={13} /> <ExternalLink size={11} />
-                              </a>
-                            ) : null}
                           </div>
                         </div>
-                      </div>
-                    </Card>
-                  </TiltCard>
-                </ScrollReveal>
-              ))}
-            </div>
+                      </Card>
+                    </TiltCard>
+                  </ScrollReveal>
+                ))}
+              </div>
+            ) : (
+              <ScrollReveal direction="up" delay={100}>
+                <HUDFrame label="PROJECT REPOSITORY // STANDBY" cornerMarks accent>
+                  <div style={{ padding: 'var(--space-8) var(--space-4)', textAlign: 'center' }}>
+                    <p style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--color-primary-bright)', letterSpacing: '0.08em', marginBottom: 'var(--space-2)' }}>
+                      [STANDBY // REPOSITORY READY]
+                    </p>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', color: 'var(--color-text-primary)', marginBottom: 'var(--space-2)' }}>
+                      Case Studies In Preparation
+                    </h3>
+                    <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', maxWidth: '500px', margin: '0 auto', lineHeight: 1.6 }}>
+                      No public software projects or case studies have been published yet.
+                      Engineering projects and case studies will be displayed here as they are officially released.
+                    </p>
+                  </div>
+                </HUDFrame>
+              </ScrollReveal>
+            )}
 
             <div style={{ marginTop: 'var(--space-8)', textAlign: 'center' }}>
               <Button
-                variant="primary"
-                rightIcon={<ArrowRight size={16} />}
+                variant="secondary"
+                size="sm"
+                rightIcon={<ArrowRight size={14} />}
                 onClick={() => {
                   if (onNavigate) onNavigate('projects');
                   else window.location.hash = '#/projects';
                 }}
               >
-                View Full Projects Catalog ({projectsData.length} Case Studies)
+                Explore Projects Directory
               </Button>
             </div>
           </Container>
@@ -490,8 +476,8 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
                 eyebrow="DISTRIBUTION PLATFORM"
                 index="04"
                 title="Personal App Store"
-                titleAccent="& Android Releases"
-                description="Dedicated sovereign software marketplace. Featured upcoming application: Klyro (AI Video Clipper)."
+                titleAccent="& Software Releases"
+                description="Dedicated sovereign software distribution hub. Featured upcoming application: Klyro (In Development)."
                 showRule
               />
             </ScrollReveal>
@@ -503,7 +489,7 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
                   <TiltCard>
                     <HUDFrame
                       label="FEATURED APPLICATION // IN DEVELOPMENT"
-                      headerMeta="PLATFORM // ANDROID"
+                      headerMeta="STATUS // IN DEVELOPMENT"
                       cornerMarks
                       accent
                       className={styles.klyroHeroCard}
@@ -523,12 +509,12 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
                       </div>
 
                       <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
-                        {app.description}
+                        {app.description || app.shortDescription}
                       </p>
 
                       <div>
                         <TechnicalLabel indicator="dot" style={{ marginBottom: 'var(--space-2)' }}>
-                          TARGETED CAPABILITIES
+                          DEVELOPMENT OVERVIEW
                         </TechnicalLabel>
                         <ul className={styles.featureList}>
                           {app.features.map((feat) => (
@@ -555,62 +541,16 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
                             else window.location.hash = `#/apps/${app.slug}`;
                           }}
                         >
-                          View Klyro Specifications
+                          View Klyro Details
                         </Button>
                         <Button variant="secondary" size="sm" disabled leftIcon={<Lock size={14} />}>
-                          APK Build Coming Soon
+                          Download Not Available
                         </Button>
-                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)' }}>
-                          Target: {app.targetAndroid}
-                        </span>
                       </div>
                     </HUDFrame>
                   </TiltCard>
                 </ScrollReveal>
               ))}
-
-              {/* Personal App Store Architecture Spec */}
-              <ScrollReveal direction="up" delay={200}>
-                <TiltCard>
-                  <HUDFrame
-                    label="MARKETPLACE ARCHITECTURE"
-                    cornerMarks
-                    className={styles.appArchCard}
-                  >
-                    <div>
-                      <TechnicalLabel indicator="slash">SOVEREIGN DISTRIBUTION</TechnicalLabel>
-                      <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', marginTop: 'var(--space-3)', lineHeight: 1.6 }}>
-                        The Personal App Store is engineered for direct distribution of Rudra Prakash's verified Android APK packages without third-party gatekeeping.
-                      </p>
-
-                      <div style={{ marginTop: 'var(--space-6)' }}>
-                        <div className={styles.specRow}>
-                          <span className={styles.specKey}>PLATFORM</span>
-                          <span className={styles.specVal}>Android (APK)</span>
-                        </div>
-                        <div className={styles.specRow}>
-                          <span className={styles.specKey}>INTEGRITY CHECK</span>
-                          <span className={styles.specVal}>SHA-256 Checksums</span>
-                        </div>
-                        <div className={styles.specRow}>
-                          <span className={styles.specKey}>DISTRIBUTION PIPELINE</span>
-                          <span className={styles.specVal}>Direct Cloud Storage</span>
-                        </div>
-                        <div className={styles.specRow}>
-                          <span className={styles.specKey}>STORE ENGINE PHASE</span>
-                          <span className={styles.specVal}>Scheduled for Phase 4</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div style={{ padding: 'var(--space-3)', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-xs)' }}>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-primary-bright)' }}>
-                        // FUTURE APPS WILL APPEAR HERE AUTOMATICALLY VIA CMS
-                      </span>
-                    </div>
-                  </HUDFrame>
-                </TiltCard>
-              </ScrollReveal>
             </div>
 
             <div style={{ marginTop: 'var(--space-8)', textAlign: 'center' }}>

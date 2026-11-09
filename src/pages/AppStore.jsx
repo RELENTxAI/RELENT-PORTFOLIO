@@ -102,8 +102,8 @@ export const AppStore = ({ onNavigate }) => {
               eyebrow="DIRECT DISTRIBUTION HUB"
               index="02"
               title="Personal App Store"
-              titleAccent="& Android Releases"
-              description="Autonomous application repository engineered for direct distribution of Rudra Prakash's verified Android APK packages without third-party gatekeeping."
+              titleAccent="& Software Releases"
+              description="Personal software distribution repository managed by Rudra Prakash. Application listings and release packages will appear here."
               showRule
             />
 
@@ -113,7 +113,7 @@ export const AppStore = ({ onNavigate }) => {
                 <TiltCard>
                   <HUDFrame
                     label="FEATURED UPCOMING RELEASE // KLYRO"
-                    headerMeta="FLAGSHIP PROJECT // ON-DEVICE AI"
+                    headerMeta="STATUS // IN DEVELOPMENT"
                     cornerMarks
                     accent
                     className={styles.klyroBanner}
@@ -127,12 +127,12 @@ export const AppStore = ({ onNavigate }) => {
                         <div className={styles.klyroMeta}>
                           <div className={styles.klyroTitleRow}>
                             <h2 className={styles.klyroTitle}>Klyro</h2>
-                            <span className={styles.klyroPill}>AI VIDEO CLIPPER</span>
-                            <span className={styles.devPill}>PRE-RELEASE ALPHA</span>
+                            <span className={styles.klyroPill}>UPCOMING APP</span>
+                            <span className={styles.devPill}>IN DEVELOPMENT</span>
                           </div>
                           <p className={styles.klyroDesc}>
-                            Automated on-device vertical video re-framing and neural speech intelligence.
-                            Designed for creators seeking seamless short-form clip generation without cloud subscriptions.
+                            Upcoming mobile application project currently in development by Rudra Prakash.
+                            Official capabilities and release packages will be published directly through this portal.
                           </p>
                         </div>
                       </div>
@@ -141,8 +141,8 @@ export const AppStore = ({ onNavigate }) => {
                         <div className={styles.noticeBox}>
                           <AlertTriangle size={16} className={styles.noticeIcon} />
                           <div className={styles.noticeText}>
-                            <strong>Development Notice:</strong> Build v0.4.0 is in internal testing.
-                            Signed APK binaries will be published directly here upon release completion.
+                            <strong>Development Notice:</strong> Klyro is currently in active development.
+                            No APK binary is available for download at this time.
                           </div>
                         </div>
 
@@ -160,7 +160,7 @@ export const AppStore = ({ onNavigate }) => {
                             disabled
                             leftIcon={<Lock size={13} />}
                           >
-                            APK In Development
+                            Download Not Available
                           </Button>
                         </div>
                       </div>
@@ -272,41 +272,41 @@ export const AppStore = ({ onNavigate }) => {
               </div>
             )}
 
-            {/* Sovereign Store Architecture & Trust Disclosures */}
+            {/* Store Architecture & Authenticity Disclosures */}
             <div className={styles.trustSection}>
               <ScrollReveal direction="up" delay={150}>
                 <HUDFrame
-                  label="DISTRIBUTION SPECIFICATION // ZERO GATEKEEPING"
+                  label="AUTHENTICITY STANDARDS // DISTRIBUTION PRINCIPLES"
                   cornerMarks
                 >
                   <div className={styles.trustGrid}>
                     <div className={styles.trustItem}>
                       <div className={styles.trustIconHeader}>
-                        <ShieldCheck size={20} className={styles.trustIcon} />
-                        <h4>Tamper-Evident SHA-256</h4>
+                        <Smartphone size={20} className={styles.trustIcon} />
+                        <h4>Authentic Software</h4>
                       </div>
                       <p>
-                        Every release published to this store includes a public cryptographic SHA-256 hash so you can independently verify binary integrity before installation.
+                        Applications published through this repository are personal software projects engineered and managed directly by Rudra Prakash.
                       </p>
                     </div>
 
                     <div className={styles.trustItem}>
                       <div className={styles.trustIconHeader}>
-                        <Smartphone size={20} className={styles.trustIcon} />
-                        <h4>Direct Android Sideloading</h4>
+                        <ShieldCheck size={20} className={styles.trustIcon} />
+                        <h4>In-Development Transparency</h4>
                       </div>
                       <p>
-                        Install APK packages directly without mandatory Google Play login or third-party store constraints. Standard Android package security remains 100% active.
+                        Applications currently under construction (such as Klyro) are explicitly labeled. No mock binaries or false release claims are ever displayed.
                       </p>
                     </div>
 
                     <div className={styles.trustItem}>
                       <div className={styles.trustIconHeader}>
                         <Lock size={20} className={styles.trustIcon} />
-                        <h4>Honest Metrics Guarantee</h4>
+                        <h4>Zero Fabricated Metrics</h4>
                       </div>
                       <p>
-                        Zero inflated download numbers, fabricated star ratings, or ghost reviews. Pre-release applications are strictly marked in development.
+                        Zero inflated download numbers, artificial star ratings, or ghost reviews. Every status reflects verifiable development progress.
                       </p>
                     </div>
                   </div>

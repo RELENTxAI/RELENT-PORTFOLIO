@@ -162,7 +162,7 @@ export const Projects = ({ onNavigate }) => {
               </div>
             </HUDFrame>
 
-            {/* Projects Grid */}
+            {/* Projects Grid or Premium Empty State */}
             {filteredProjects.length > 0 ? (
               <div className={styles.grid}>
                 {filteredProjects.map((project, idx) => (
@@ -176,8 +176,34 @@ export const Projects = ({ onNavigate }) => {
                   </ScrollReveal>
                 ))}
               </div>
+            ) : projectsData.length === 0 ? (
+              /* Premium Empty State: No public projects published yet */
+              <div className={styles.emptyState}>
+                <HUDFrame label="PROJECT ARCHIVE // STANDBY" cornerMarks accent>
+                  <div className={styles.emptyInner}>
+                    <span className={styles.emptyGlitch}>[ARCHIVE // STANDBY]</span>
+                    <h3 className={styles.emptyTitle}>Case Studies In Preparation</h3>
+                    <p className={styles.emptyDesc}>
+                      No personal software projects or technical case studies have been published yet.
+                      Engineering archives, repositories, and architecture breakdowns will be indexed here once officially released by Rudra Prakash.
+                    </p>
+                    <div style={{ marginTop: 'var(--space-6)' }}>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => {
+                          if (onNavigate) onNavigate('home');
+                          else window.location.hash = '#/home';
+                        }}
+                      >
+                        Return to Homepage Overview
+                      </Button>
+                    </div>
+                  </div>
+                </HUDFrame>
+              </div>
             ) : (
-              /* Empty Search State */
+              /* Empty Search State: Projects exist but query returned zero */
               <div className={styles.emptyState}>
                 <HUDFrame label="QUERY LOG // ZERO MATCHES" cornerMarks>
                   <div className={styles.emptyInner}>

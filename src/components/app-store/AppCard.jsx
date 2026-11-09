@@ -20,8 +20,8 @@ export const AppCard = ({ app, onSelect }) => {
 
   return (
     <HUDFrame
-      label={`APP REPOSITORY // ${app.platform.toUpperCase()}`}
-      headerMeta={`TARGET // ${app.targetAndroid?.split(' ')[0] || 'ANDROID'}`}
+      label={`APP REPOSITORY // ${app.name.toUpperCase()}`}
+      headerMeta="STATUS // IN DEVELOPMENT"
       cornerMarks
       accent={app.slug === 'klyro'}
       className={styles.frameContainer}
@@ -74,9 +74,7 @@ export const AppCard = ({ app, onSelect }) => {
         <div className={styles.integrityBar}>
           <ShieldCheck size={14} className={styles.shieldIcon} />
           <span>
-            {isDevelopment
-              ? 'Application in active pre-release development. No mock binaries or artificial metrics are presented.'
-              : 'Verified author build with cryptographic SHA-256 integrity verification.'}
+            Application in active development. No mock binaries or artificial metrics are presented.
           </span>
         </div>
 
@@ -101,7 +99,7 @@ export const AppCard = ({ app, onSelect }) => {
                 leftIcon={<Lock size={13} />}
                 title="Build in active development. Binary not yet published."
               >
-                APK In Development
+                Download Not Available
               </Button>
             ) : (
               <Button
@@ -110,7 +108,7 @@ export const AppCard = ({ app, onSelect }) => {
                 leftIcon={<Download size={14} />}
                 onClick={() => window.open(app.downloadUrl, '_blank')}
               >
-                Download APK
+                Download Official Build
               </Button>
             )}
           </div>
