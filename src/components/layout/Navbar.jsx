@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, Volume2, VolumeX } from 'lucide-react';
 import Container from './Container';
 import { useSound } from '../../context/SoundContext';
@@ -19,6 +19,31 @@ export const Navbar = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const { soundEnabled, toggleSound, play } = useSound();
+
+  const navListRef = useRef(null);
+  const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, opacity: 0 });
+
+  // Update sliding liquid pill indicator position
+  const updatePill = (id) => {
+    if (!navListRef.current) return;
+    const activeEl = navListRef.current.querySelector(`[data-nav-id="${id}"]`);
+    if (activeEl) {
+      const listRect = navListRef.current.getBoundingClientRect();
+      const elRect = activeEl.getBoundingClientRect();
+      setPillStyle({
+        left: elRect.left - listRect.left,
+        width: elRect.width,
+        opacity: 1
+      });
+    }
+  };
+
+  useEffect(() => {
+    updatePill(activeSection);
+    const onResize = () => updatePill(activeSection);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [activeSection]);
 
   // Scroll listener for enhanced header backdrop
   useEffect(() => {
@@ -64,6 +89,7 @@ export const Navbar = ({
     if (onSelectSection) {
       onSelectSection(id);
     }
+    updatePill(id);
     closeMobileMenu();
   };
 
@@ -88,14 +114,30 @@ export const Navbar = ({
             </div>
           </a>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation with Sliding Liquid Pill */}
           <nav aria-label="Primary Navigation">
-            <ul className={styles.navLinks}>
+            <ul
+              ref={navListRef}
+              className={styles.navLinks}
+              onMouseLeave={() => updatePill(activeSection)}
+            >
+              {/* Liquid Sliding Pill Indicator */}
+              <li
+                className={styles.liquidActivePill}
+                style={{
+                  transform: `translate3d(${pillStyle.left}px, 0, 0)`,
+                  width: `${pillStyle.width}px`,
+                  opacity: pillStyle.opacity
+                }}
+                aria-hidden="true"
+              />
+
               {items.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
-                  <li key={item.id}>
+                  <li key={item.id} style={{ position: 'relative', zIndex: 2 }}>
                     <a
+                      data-nav-id={item.id}
                       href={item.href}
                       className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
                       aria-current={isActive ? 'page' : undefined}
@@ -103,7 +145,10 @@ export const Navbar = ({
                         play('click');
                         handleLinkClick(item.id);
                       }}
-                      onMouseEnter={() => play('hover')}
+                      onMouseEnter={() => {
+                        play('hover');
+                        updatePill(item.id);
+                      }}
                       data-cursor="interactive"
                     >
                       {item.label}
@@ -126,6 +171,13 @@ export const Navbar = ({
             >
               {soundEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
               <span>{soundEnabled ? 'AUDIO: ON' : 'AUDIO: OFF'}</span>
+              {soundEnabled && (
+                <span className={styles.audioEqualizer} aria-hidden="true">
+                  <span className={styles.eqBar1} />
+                  <span className={styles.eqBar2} />
+                  <span className={styles.eqBar3} />
+                </span>
+              )}
             </button>
 
             <div className={styles.badgePill}>
@@ -170,6 +222,13 @@ export const Navbar = ({
             >
               {soundEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
               <span>{soundEnabled ? 'AUDIO: ON' : 'AUDIO: OFF'}</span>
+              {soundEnabled && (
+                <span className={styles.audioEqualizer} aria-hidden="true">
+                  <span className={styles.eqBar1} />
+                  <span className={styles.eqBar2} />
+                  <span className={styles.eqBar3} />
+                </span>
+              )}
             </button>
           </div>
           {items.map((item) => {

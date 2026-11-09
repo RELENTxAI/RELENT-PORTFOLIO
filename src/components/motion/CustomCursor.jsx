@@ -1,52 +1,51 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import styles from './CustomCursor.module.css';
-
-const TRAIL_COUNT = 4;
 
 export const CustomCursor = () => {
   const wrapperRef = useRef(null);
+  const reticleRef = useRef(null);
+  const crosshairRef = useRef(null);
   const dotRef = useRef(null);
-  const ringRef = useRef(null);
   const glowRef = useRef(null);
-  const trailRefs = useRef([]);
 
   useEffect(() => {
-    // Check pointer fine and hover capability
     const isDesktopPointer = window.matchMedia('(pointer: fine) and (hover: hover)').matches;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!isDesktopPointer || prefersReducedMotion) return;
 
     let mouseX = -200;
     let mouseY = -200;
-    let ringX = -200;
-    let ringY = -200;
-    let glowX = -200;
-    let glowY = -200;
+    let targetX = -200;
+    let targetY = -200;
 
-    // Trail particle positions with individual lerp rates
-    const trails = Array.from({ length: TRAIL_COUNT }, () => ({
-      x: -200,
-      y: -200,
-      lerp: 0.35
-    }));
+    // Spring physics coordinates for tactical reticle: stiffness: 180, damping: 22
+    let reticleX = -200;
+    let reticleY = -200;
+    let vx = 0;
+    let vy = 0;
+    const STIFFNESS = 180;
+    const DAMPING = 22;
 
-    let isHovering = false;
-    let isClicking = false;
     let isVisible = false;
+    let isLockedOn = false;
+    let isClicking = false;
+    let lastMoveTime = Date.now();
+    let idleRotation = 0;
     let animationFrameId;
 
     const onMouseMove = (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+      lastMoveTime = Date.now();
 
       if (!isVisible && wrapperRef.current) {
         isVisible = true;
         wrapperRef.current.style.opacity = '1';
       }
 
-      // Detect interactive targets
+      // Detect interactive targets (Explore Projects, My Apps, Nav links, Audio, Phase 1 Specs, etc.)
       const target = e.target;
-      const interactive = target && (
+      const interactiveEl = target && (
         target.closest('a') ||
         target.closest('button') ||
         target.closest('[role="button"]') ||
@@ -55,7 +54,19 @@ export const CustomCursor = () => {
         target.closest('[data-cursor="interactive"]')
       );
 
-      isHovering = Boolean(interactive);
+      if (interactiveEl) {
+        const rect = interactiveEl.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        // Snap / magnetize reticle toward center of hovered element
+        targetX = centerX * 0.7 + mouseX * 0.3;
+        targetY = centerY * 0.7 + mouseY * 0.3;
+        isLockedOn = true;
+      } else {
+        targetX = mouseX;
+        targetY = mouseY;
+        isLockedOn = false;
+      }
     };
 
     const onMouseDown = () => {
@@ -74,53 +85,66 @@ export const CustomCursor = () => {
     };
 
     const render = () => {
-      // 1. Direct instantaneous transform for central dot
+      const now = Date.now();
+      const dt = 0.016; // 60FPS step
+
+      // 1. Direct instantaneous precision central dot tracking
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
       }
 
-      // 2. Smooth ring interpolation
-      ringX += (mouseX - ringX) * 0.22;
-      ringY += (mouseY - ringY) * 0.22;
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0) translate(-50%, -50%)`;
+      // 2. Spring Physics Calculation (stiffness: 180, damping: 22)
+      const ax = STIFFNESS * (targetX - reticleX) - DAMPING * vx;
+      const ay = STIFFNESS * (targetY - reticleY) - DAMPING * vy;
+      vx += ax * dt;
+      vy += ay * dt;
+      reticleX += vx * dt;
+      reticleY += vy * dt;
+
+      // 3. Idle Radar Rotation: starts when mouse stops moving for > 1.5s
+      const isIdle = (now - lastMoveTime) > 1500 && !isLockedOn;
+      if (isIdle) {
+        // 360deg over 12s => 30 deg/sec => 0.5 deg per frame
+        idleRotation = (idleRotation + 0.5) % 360;
+      } else if (!isLockedOn) {
+        idleRotation = 0;
       }
 
-      // 3. Gentle ambient glow interpolation
-      glowX += (mouseX - glowX) * 0.12;
-      glowY += (mouseY - glowY) * 0.12;
+      // 4. Update Reticle Position & Rotation
+      if (reticleRef.current) {
+        const rotation = isLockedOn ? 0 : idleRotation;
+        reticleRef.current.style.transform = `translate3d(${reticleX.toFixed(2)}px, ${reticleY.toFixed(2)}px, 0) translate(-50%, -50%) rotate(${rotation.toFixed(1)}deg)`;
+      }
+
+      // 5. Crosshair Orientation (45deg inner rotation on target lock-on)
+      if (crosshairRef.current) {
+        const crosshairRot = isLockedOn ? 45 : 0;
+        crosshairRef.current.style.transform = `translate(-50%, -50%) rotate(${crosshairRot}deg)`;
+      }
+
+      // 6. Ambient Glow Interpolation
       if (glowRef.current) {
-        glowRef.current.style.transform = `translate3d(${glowX.toFixed(2)}px, ${glowY.toFixed(2)}px, 0) translate(-50%, -50%)`;
+        glowRef.current.style.transform = `translate3d(${reticleX.toFixed(2)}px, ${reticleY.toFixed(2)}px, 0) translate(-50%, -50%)`;
       }
 
-      // 4. Subtle trailing particles cascade
-      let prevX = mouseX;
-      let prevY = mouseY;
-      for (let i = 0; i < TRAIL_COUNT; i++) {
-        const t = trails[i];
-        t.x += (prevX - t.x) * (0.38 - i * 0.06);
-        t.y += (prevY - t.y) * (0.38 - i * 0.06);
-
-        const el = trailRefs.current[i];
-        if (el) {
-          el.style.transform = `translate3d(${t.x.toFixed(2)}px, ${t.y.toFixed(2)}px, 0) translate(-50%, -50%)`;
-        }
-        prevX = t.x;
-        prevY = t.y;
-      }
-
-      // 5. Update state classes
+      // 7. Update Wrapper State Classes
       if (wrapperRef.current) {
-        if (isHovering) {
-          wrapperRef.current.classList.add(styles.cursorHover);
+        if (isLockedOn) {
+          wrapperRef.current.classList.add(styles.lockOn);
         } else {
-          wrapperRef.current.classList.remove(styles.cursorHover);
+          wrapperRef.current.classList.remove(styles.lockOn);
         }
 
         if (isClicking) {
           wrapperRef.current.classList.add(styles.cursorClick);
         } else {
           wrapperRef.current.classList.remove(styles.cursorClick);
+        }
+
+        if (isIdle) {
+          wrapperRef.current.classList.add(styles.cursorIdle);
+        } else {
+          wrapperRef.current.classList.remove(styles.cursorIdle);
         }
       }
 
@@ -145,28 +169,35 @@ export const CustomCursor = () => {
 
   return (
     <div ref={wrapperRef} className={styles.cursorWrapper} aria-hidden="true" style={{ opacity: 0 }}>
-      {/* Ambient Radial Aura */}
+      {/* Ambient Neon Atmosphere Glow */}
       <div ref={glowRef} className={styles.cursorGlow} />
 
-      {/* Trailing Micro-Dots */}
-      {Array.from({ length: TRAIL_COUNT }).map((_, i) => (
-        <div
-          key={i}
-          ref={(el) => (trailRefs.current[i] = el)}
-          className={styles.trailDot}
-          style={{
-            width: `${Math.max(2, 4 - i * 0.6)}px`,
-            height: `${Math.max(2, 4 - i * 0.6)}px`,
-            opacity: Math.max(0.08, 0.32 - i * 0.07)
-          }}
-        />
-      ))}
-
-      {/* Precision Core Dot */}
+      {/* Center Precision Target Dot */}
       <div ref={dotRef} className={styles.cursorDot} />
 
-      {/* Cybernetic Reticle Ring */}
-      <div ref={ringRef} className={styles.cursorRing} />
+      {/* Spring-Tracked Tactical Radar Reticle */}
+      <div ref={reticleRef} className={styles.reticleRing}>
+        {/* Outer Concentric Radar Circle with Cardinal Ticks */}
+        <div className={styles.outerRadarRing}>
+          <span className={`${styles.cardinalTick} ${styles.tickN}`} />
+          <span className={`${styles.cardinalTick} ${styles.tickS}`} />
+          <span className={`${styles.cardinalTick} ${styles.tickE}`} />
+          <span className={`${styles.cardinalTick} ${styles.tickW}`} />
+        </div>
+
+        {/* ⊕ Inner Crosshair Target */}
+        <div ref={crosshairRef} className={styles.innerCrosshair}>
+          <span className={styles.crosshairH} />
+          <span className={styles.crosshairV} />
+          <span className={styles.crosshairCore} />
+        </div>
+
+        {/* Tactical Corner Lock-on Brackets */}
+        <div className={styles.cornerBracketTopLeft} />
+        <div className={styles.cornerBracketTopRight} />
+        <div className={styles.cornerBracketBottomLeft} />
+        <div className={styles.cornerBracketBottomRight} />
+      </div>
     </div>
   );
 };

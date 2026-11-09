@@ -3,7 +3,7 @@
   top: 0;
   width: 100%;
   z-index: var(--z-sticky);
-  background-color: rgba(5, 5, 5, 0.82);
+  background-color: rgba(6, 6, 8, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--color-border);
@@ -11,9 +11,9 @@
 }
 
 .headerScrolled {
-  border-color: rgba(255, 106, 0, 0.25);
-  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 106, 0, 0.08);
-  background-color: rgba(5, 5, 5, 0.94);
+  border-color: rgba(255, 107, 0, 0.3);
+  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 107, 0, 0.1);
+  background-color: rgba(6, 6, 8, 0.94);
 }
 
 .inner {
@@ -42,8 +42,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-primary);
-  color: var(--color-text-inverse);
+  background-color: #FF6B00;
+  color: #060608;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: var(--text-sm);
@@ -58,12 +58,12 @@
     0% calc(100% - 8px),
     0% 8px
   );
-  box-shadow: 0 0 16px rgba(255, 106, 0, 0.4);
+  box-shadow: 0 0 16px rgba(255, 107, 0, 0.45);
   transition: box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .brand:hover .logoMonogram {
-  box-shadow: 0 0 24px rgba(255, 106, 0, 0.65);
+  box-shadow: 0 0 24px rgba(255, 107, 0, 0.7);
   transform: rotate(3deg) scale(1.04);
 }
 
@@ -89,8 +89,12 @@
   text-transform: uppercase;
 }
 
-/* Desktop Navigation Links */
+/* =========================================================
+ * SLIDING LIQUID PILL NAVBAR
+ * Active orange pill indicator smoothly glides and morphs
+ * ========================================================= */
 .navLinks {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-1);
@@ -98,7 +102,24 @@
   background: rgba(255, 255, 255, 0.02);
   padding: 4px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Gliding Liquid Background Pill */
+.liquidActivePill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  background-color: #FF6B00;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 18px rgba(255, 107, 0, 0.55), 0 0 32px rgba(255, 85, 0, 0.25);
+  pointer-events: none;
+  transition: 
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+  z-index: 1;
 }
 
 .navLink {
@@ -111,20 +132,18 @@
   font-weight: 500;
   color: var(--color-text-secondary);
   border-radius: var(--radius-pill);
-  transition: color 200ms ease, background-color 200ms ease, box-shadow 200ms ease, transform 150ms var(--ease-spring);
+  transition: color 220ms ease;
+  text-decoration: none;
+  user-select: none;
 }
 
 .navLink:hover {
   color: var(--color-text-primary);
-  background-color: rgba(255, 255, 255, 0.06);
 }
 
 .navLinkActive {
-  background-color: var(--color-primary);
-  color: var(--color-text-inverse) !important;
+  color: #060608 !important;
   font-weight: 700;
-  box-shadow: 0 0 16px rgba(255, 106, 0, 0.45);
-  transform: scale(1.02);
 }
 
 /* Header Action Pill */
@@ -134,6 +153,10 @@
   gap: var(--space-3);
 }
 
+/* =========================================================
+ * LIVING TERMINAL HEARTBEAT LED
+ * Realistic terminal heartbeat pulse for status LEDs
+ * ========================================================= */
 .badgePill {
   display: inline-flex;
   align-items: center;
@@ -150,12 +173,43 @@
 .badgeDot {
   width: 6px;
   height: 6px;
-  background-color: var(--color-primary);
+  background-color: #FF6B00;
   border-radius: 50%;
-  box-shadow: 0 0 6px var(--color-primary);
-  animation: pulseAmberDot 2s infinite ease-in-out;
+  animation: terminalHeartbeat 2.2s infinite ease-in-out;
 }
 
+@keyframes terminalHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+    box-shadow: 0 0 4px #FF6B00;
+  }
+  12% {
+    transform: scale(1.35);
+    opacity: 1;
+    box-shadow: 0 0 10px #FF6B00, 0 0 16px rgba(255, 107, 0, 0.6);
+  }
+  24% {
+    transform: scale(1);
+    opacity: 0.85;
+    box-shadow: 0 0 4px #FF6B00;
+  }
+  36% {
+    transform: scale(1.45);
+    opacity: 1;
+    box-shadow: 0 0 12px #FF6B00, 0 0 20px rgba(255, 107, 0, 0.7);
+  }
+  50% {
+    transform: scale(1);
+    opacity: 0.85;
+    box-shadow: 0 0 4px #FF6B00;
+  }
+}
+
+/* =========================================================
+ * LIVE AUDIO REACTIVE PILL (AUDIO: ON)
+ * Mini 3-bar async equalizer + concentric border pulse
+ * ========================================================= */
 .soundToggle {
   display: inline-flex;
   align-items: center;
@@ -168,31 +222,79 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   cursor: pointer;
-  transition: all 180ms ease;
+  transition: all 200ms ease;
   user-select: none;
 }
 
 .soundToggle:hover {
-  border-color: var(--color-primary);
+  border-color: #FF6B00;
   color: var(--color-text-primary);
 }
 
 .soundToggleActive {
-  background: rgba(255, 106, 0, 0.12);
-  border-color: var(--color-primary);
+  background: rgba(255, 107, 0, 0.12);
+  border-color: #FF6B00;
   color: var(--color-primary-bright);
-  box-shadow: 0 0 12px rgba(255, 106, 0, 0.25);
+  animation: concentricBorderPulse 2.4s infinite cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes pulseAmberDot {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
+@keyframes concentricBorderPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.5);
   }
-  50% {
-    transform: scale(0.8);
-    opacity: 0.4;
+  65% {
+    box-shadow: 0 0 0 7px rgba(255, 107, 0, 0);
   }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 0, 0);
+  }
+}
+
+/* 3-Bar Asynchronous Equalizer */
+.audioEqualizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  margin-left: 2px;
+}
+
+.eqBar1,
+.eqBar2,
+.eqBar3 {
+  width: 2px;
+  background-color: #FF6B00;
+  border-radius: 1px;
+}
+
+.eqBar1 {
+  height: 4px;
+  animation: eqBounce1 420ms ease-in-out infinite alternate;
+}
+
+.eqBar2 {
+  height: 9px;
+  animation: eqBounce2 580ms ease-in-out infinite alternate;
+}
+
+.eqBar3 {
+  height: 6px;
+  animation: eqBounce3 380ms ease-in-out infinite alternate;
+}
+
+@keyframes eqBounce1 {
+  0% { height: 3px; }
+  100% { height: 11px; }
+}
+
+@keyframes eqBounce2 {
+  0% { height: 12px; }
+  100% { height: 4px; }
+}
+
+@keyframes eqBounce3 {
+  0% { height: 5px; }
+  100% { height: 11px; }
 }
 
 /* Mobile Toggle Button */
@@ -210,7 +312,7 @@
 }
 
 .mobileToggle:hover {
-  border-color: var(--color-primary);
+  border-color: #FF6B00;
   color: var(--color-primary-bright);
 }
 
@@ -262,5 +364,20 @@
     font-size: var(--text-lg);
     border-radius: var(--radius-sm);
     border: 1px solid var(--color-border-subtle);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquidActivePill {
+    transition: none !important;
+  }
+  .soundToggleActive {
+    animation: none !important;
+  }
+  .eqBar1, .eqBar2, .eqBar3 {
+    animation: none !important;
+  }
+  .badgeDot {
+    animation: none !important;
   }
 }

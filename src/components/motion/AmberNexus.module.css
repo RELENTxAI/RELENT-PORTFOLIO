@@ -6,10 +6,21 @@
   pointer-events: none;
   z-index: var(--z-background);
   overflow: hidden;
-  background-color: #050505;
+  background-color: #060608;
   background-image: 
-    radial-gradient(ellipse 90% 70% at 50% 0%, #081628 0%, #050505 85%);
+    radial-gradient(ellipse 90% 70% at 50% 0%, #081628 0%, #060608 85%);
   user-select: none;
+  perspective: 1200px;
+}
+
+.cockpitWrapper {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 /* Layer A: High-Performance Canvas for Grid, Waves, and Micro-Particles */

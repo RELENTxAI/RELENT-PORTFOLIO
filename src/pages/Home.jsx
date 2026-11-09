@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   ArrowRight, 
   Smartphone, 
@@ -65,6 +65,44 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
   const [contactEmail, setContactEmail] = useState('');
   const [contactMessage, setContactMessage] = useState('');
   const { play } = useSound();
+  const heroLeftRef = useRef(null);
+
+  // 3D Cockpit Foreground Parallax (Opposite float up to 8px with lerp 0.05)
+  useEffect(() => {
+    const isDesktop = window.matchMedia('(pointer: fine) and (hover: hover)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDesktop || prefersReducedMotion) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let rAf = null;
+
+    const onMouseMove = (e) => {
+      const normX = (e.clientX / window.innerWidth) - 0.5;
+      const normY = (e.clientY / window.innerHeight) - 0.5;
+      targetX = -normX * 8; // Float up to 8px in opposite direction
+      targetY = -normY * 8;
+    };
+
+    const loop = () => {
+      currentX += (targetX - currentX) * 0.05;
+      currentY += (targetY - currentY) * 0.05;
+      if (heroLeftRef.current) {
+        heroLeftRef.current.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+      }
+      rAf = requestAnimationFrame(loop);
+    };
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    rAf = requestAnimationFrame(loop);
+
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      if (rAf) cancelAnimationFrame(rAf);
+    };
+  }, []);
 
   // Fetch live published data if configured (safe fallback to static)
   useEffect(() => {
@@ -155,29 +193,36 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
         <section id="home" className={styles.heroSection}>
           <Container size="default">
             <div className={styles.heroGrid}>
-              {/* Left Column: Identity, Roles & CTA */}
-              <div className={styles.heroLeft}>
+              {/* Left Column: Identity, Roles & CTA with Cockpit Parallax */}
+              <div ref={heroLeftRef} className={styles.heroLeft}>
                 <div className={styles.heroEyebrowReveal}>
                   <TechnicalLabel indicator="pulse" color="primary">
-                    <TextScramble text="CREATOR PORTFOLIO // SYSTEM ACTIVE" />
+                    <TextScramble text="CREATOR PORTFOLIO // SYSTEM ACTIVE" delayMs={0} durationMs={450} />
                   </TechnicalLabel>
                 </div>
 
                 <div className={styles.heroTitleReveal}>
                   <h1 className={styles.heroTitle}>
-                    <TextReveal text="RUDRA" initialDelay={100} staggerMs={40} />
-                    <br />
-                    <TextReveal text="PRAKASH" className={styles.titlePrakash} initialDelay={280} staggerMs={40} />
+                    <span className={styles.heroTitleLine}>
+                      <span className={`${styles.titleMaskItem} ${styles.titleRudra}`}>
+                        RUDRA
+                      </span>
+                    </span>
+                    <span className={styles.heroTitleLine}>
+                      <span className={`${styles.titleMaskItem} ${styles.titlePrakash}`}>
+                        <span className={styles.titlePrakashGlitch}>PRAKASH</span>
+                      </span>
+                    </span>
                   </h1>
-                  <TextReveal as="p" text={siteConfig.roleHeadline} className={styles.heroRole} initialDelay={480} staggerMs={30} />
+                  <p className={styles.heroRole}>{siteConfig.roleHeadline}</p>
                 </div>
 
                 <div className={styles.heroDescReveal}>
-                  <TextReveal as="p" text={`"${siteConfig.tagline}"`} className={styles.heroMission} initialDelay={700} staggerMs={20} />
+                  <p className={styles.heroMission}>"{siteConfig.tagline}"</p>
                 </div>
 
                 <div className={styles.heroButtonsReveal}>
-                  <MagneticElement strength={0.2} maxOffset={8}>
+                  <MagneticElement strength={0.25} maxOffset={6}>
                     <Button
                       variant="primary"
                       rightIcon={<ArrowRight size={16} />}
@@ -188,7 +233,7 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
                     </Button>
                   </MagneticElement>
 
-                  <MagneticElement strength={0.2} maxOffset={8}>
+                  <MagneticElement strength={0.25} maxOffset={6}>
                     <Button
                       variant="secondary"
                       rightIcon={<Smartphone size={16} />}
@@ -203,11 +248,11 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
                 <div className={styles.heroMetaReveal}>
                   <div className={styles.metaItem}>
                     <Terminal size={14} aria-hidden="true" />
-                    <span>SYS.VER // ASTRA // MOTION 2.5</span>
+                    <TextScramble text="SYS.VER // ASTRA // MOTION 2.5" delayMs={60} durationMs={450} />
                   </div>
                   <div className={styles.metaItem}>
                     <Cpu size={14} aria-hidden="true" />
-                    <span>PLATFORM // ANDROID + WEB</span>
+                    <TextScramble text="PLATFORM // ANDROID + WEB" delayMs={120} durationMs={450} />
                   </div>
                   {onOpenFoundationPreview && (
                     <button
@@ -224,7 +269,7 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
                       }}
                       data-cursor="interactive"
                     >
-                      [PHASE 1 SPECS]
+                      <TextScramble text="[PHASE 1 SPECS]" delayMs={180} durationMs={450} />
                     </button>
                   )}
                 </div>

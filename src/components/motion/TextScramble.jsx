@@ -1,10 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-const GLYPHS = '!<>-_\\/[]{}—=+*^?#________';
+const CIPHER_GLYPHS = '0123456789ABCDEF01X#/_%';
 
 export const TextScramble = ({
   text,
   scrambleOnMount = true,
+  delayMs = 0,
+  durationMs = 500,
+  glyphs = CIPHER_GLYPHS,
   className = '',
   as: Component = 'span',
   ...rest
@@ -21,30 +24,43 @@ export const TextScramble = ({
     }
 
     isScramblingRef.current = true;
-    let iteration = 0;
-    const maxIterations = text.length * 2.5;
+    const startTime = Date.now() + delayMs;
+    const endTime = startTime + durationMs;
 
     const interval = setInterval(() => {
+      const now = Date.now();
+      if (now < startTime) {
+        // Show scrambled state before reveal window starts
+        setDisplayText(() =>
+          text
+            .split('')
+            .map((char) => (char === ' ' ? ' ' : glyphs[Math.floor(Math.random() * glyphs.length)]))
+            .join('')
+        );
+        return;
+      }
+
+      const progress = Math.min(1, (now - startTime) / durationMs);
+      const revealedLength = Math.floor(progress * text.length);
+
       setDisplayText(() =>
         text
           .split('')
           .map((char, index) => {
             if (char === ' ') return ' ';
-            if (index < iteration / 2.5) {
+            if (index < revealedLength) {
               return text[index];
             }
-            return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            return glyphs[Math.floor(Math.random() * glyphs.length)];
           })
           .join('')
       );
 
-      if (iteration >= maxIterations) {
+      if (progress >= 1) {
         clearInterval(interval);
         setDisplayText(text);
         isScramblingRef.current = false;
       }
-
-      iteration += 1;
     }, 28);
   };
 
@@ -52,13 +68,13 @@ export const TextScramble = ({
     if (scrambleOnMount) {
       scramble();
     }
-  }, [text]);
+  }, [text, delayMs, durationMs]);
 
   return (
     <Component
       className={className}
       onMouseEnter={scramble}
-      style={{ willChange: 'contents' }}
+      style={{ willChange: 'contents', fontFamily: 'inherit' }}
       {...rest}
     >
       {displayText}

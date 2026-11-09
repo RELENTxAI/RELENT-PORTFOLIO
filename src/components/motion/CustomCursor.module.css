@@ -9,7 +9,7 @@
   user-select: none;
 }
 
-/* Atmospheric Ambient Cursor Glow Field */
+/* Atmospheric Neon Ambient Cursor Glow */
 .cursorGlow {
   position: absolute;
   top: 0;
@@ -18,108 +18,241 @@
   height: 140px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(255, 106, 0, 0.08) 0%, rgba(255, 106, 0, 0.02) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 107, 0, 0.12) 0%, rgba(255, 85, 0, 0.03) 45%, transparent 70%);
   pointer-events: none;
-  filter: blur(8px);
+  filter: blur(10px);
   will-change: transform;
+  transition: opacity 250ms ease;
 }
 
-/* Trailing Micro-Particles */
-.trailDot {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-radius: 50%;
-  background-color: var(--color-primary);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  will-change: transform;
-}
-
-/* Central Precision Dot */
+/* Precision Center Dot */
 .cursorDot {
   position: absolute;
   top: 0;
   left: 0;
-  width: 5px;
-  height: 5px;
-  background-color: var(--color-primary);
+  width: 4px;
+  height: 4px;
+  background-color: #FFFFFF;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 8px var(--color-primary);
+  box-shadow: 0 0 8px #FF6B00, 0 0 12px #FF5500;
   pointer-events: none;
-  transition: transform 120ms ease-out, background-color 150ms ease;
+  will-change: transform;
 }
 
-/* Outer HUD Reticle Ring */
-.cursorRing {
+/* Spring-Tracked Tactical Reticle Frame */
+.reticleRing {
   position: absolute;
   top: 0;
   left: 0;
-  width: 30px;
-  height: 30px;
-  border: 1px solid rgba(255, 106, 0, 0.45);
-  border-radius: 50%;
+  width: 38px;
+  height: 38px;
   transform: translate(-50%, -50%);
   pointer-events: none;
+  will-change: transform, filter;
   transition: 
-    width 220ms var(--ease-out-expo),
-    height 220ms var(--ease-out-expo),
-    border-color 200ms ease,
-    background-color 200ms ease,
-    box-shadow 200ms ease;
+    filter 180ms ease,
+    width 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    height 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Reticle Crosshair Ticks */
-.cursorRing::before,
-.cursorRing::after {
-  content: '';
+/* Outer Concentric Radar Circle */
+.outerRadarRing {
   position: absolute;
-  background-color: var(--color-primary);
-  opacity: 0.65;
-  transition: opacity 150ms ease;
+  inset: 0;
+  border: 1px solid rgba(255, 107, 0, 0.55);
+  border-radius: 50%;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
-.cursorRing::before {
+/* Cardinal Ticks */
+.cardinalTick {
+  position: absolute;
+  background-color: #FF6B00;
+  pointer-events: none;
+}
+
+.tickN {
+  top: -4px;
+  left: 50%;
+  width: 1px;
+  height: 4px;
+  transform: translateX(-50%);
+}
+
+.tickS {
+  bottom: -4px;
+  left: 50%;
+  width: 1px;
+  height: 4px;
+  transform: translateX(-50%);
+}
+
+.tickW {
+  left: -4px;
   top: 50%;
-  left: -3px;
-  right: -3px;
+  width: 4px;
   height: 1px;
   transform: translateY(-50%);
 }
 
-.cursorRing::after {
+.tickE {
+  right: -4px;
+  top: 50%;
+  width: 4px;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+/* ⊕ Inner Crosshair Target */
+.innerCrosshair {
+  position: absolute;
+  top: 50%;
   left: 50%;
-  top: -3px;
-  bottom: -3px;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.crosshairH {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: #FF6B00;
+  transform: translateY(-50%);
+  opacity: 0.85;
+}
+
+.crosshairV {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
   width: 1px;
+  background-color: #FF6B00;
   transform: translateX(-50%);
+  opacity: 0.85;
 }
 
-/* State: Hovering Interactive Element */
-.cursorHover .cursorDot {
-  transform: translate(-50%, -50%) scale(1.5);
-  background-color: var(--color-primary-bright);
+.crosshairCore {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #FF6B00;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(255, 107, 0, 0.15);
 }
 
-.cursorHover .cursorRing {
-  width: 44px;
-  height: 44px;
-  border-color: var(--color-primary);
-  background-color: rgba(255, 106, 0, 0.08);
-  box-shadow: 0 0 20px rgba(255, 106, 0, 0.35);
+/* Corner Framing Brackets */
+.cornerBracketTopLeft,
+.cornerBracketTopRight,
+.cornerBracketBottomLeft,
+.cornerBracketBottomRight {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-color: #FF6B00;
+  border-style: solid;
+  opacity: 0.55;
+  transition: all 150ms ease;
 }
 
-/* State: Click Ripple Pulse */
-.cursorClick .cursorRing {
-  width: 22px;
-  height: 22px;
-  border-width: 2px;
+.cornerBracketTopLeft {
+  top: -2px;
+  left: -2px;
+  border-width: 1px 0 0 1px;
+}
+
+.cornerBracketTopRight {
+  top: -2px;
+  right: -2px;
+  border-width: 1px 1px 0 0;
+}
+
+.cornerBracketBottomLeft {
+  bottom: -2px;
+  left: -2px;
+  border-width: 0 0 1px 1px;
+}
+
+.cornerBracketBottomRight {
+  bottom: -2px;
+  right: -2px;
+  border-width: 0 1px 1px 0;
+}
+
+/* =========================================================
+ * IDLE RADAR STATE (> 1.5s stationary)
+ * Subtle pulse on inner crosshair
+ * ========================================================= */
+.cursorIdle .innerCrosshair {
+  animation: radarIdlePulse 2s ease-in-out infinite;
+}
+
+@keyframes radarIdlePulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+ * TARGET LOCK-ON STATE (Hovering interactive elements)
+ * - 45deg inner rotation
+ * - 1.35x outer scale
+ * - drop-shadow(0 0 12px #FF6B00)
+ * - 150ms crisp lock-on pulse
+ * ========================================================= */
+.lockOn .reticleRing {
+  width: 52px; /* 38px * 1.35 ≈ 51.3px */
+  height: 52px;
+  filter: drop-shadow(0 0 12px #FF6B00) drop-shadow(0 0 4px #FF5500);
+}
+
+.lockOn .outerRadarRing {
+  border-color: #FF6B00;
+  border-width: 1.5px;
+  background-color: rgba(255, 107, 0, 0.08);
+  box-shadow: 0 0 15px rgba(255, 107, 0, 0.45);
+}
+
+.lockOn .cursorDot {
+  transform: translate(-50%, -50%) scale(1.6);
+  background-color: #FF6B00;
+  box-shadow: 0 0 10px #FF6B00;
+}
+
+.lockOn .cornerBracketTopLeft,
+.lockOn .cornerBracketTopRight,
+.lockOn .cornerBracketBottomLeft,
+.lockOn .cornerBracketBottomRight {
+  opacity: 1;
+  width: 7px;
+  height: 7px;
+}
+
+/* Click state */
+.cursorClick .reticleRing {
+  transform: translate(-50%, -50%) scale(0.92);
+  filter: drop-shadow(0 0 18px #FFFFFF);
+}
+
+.cursorClick .outerRadarRing {
   border-color: #FFFFFF;
-  box-shadow: 0 0 22px #FFFFFF;
 }
 
-/* Hidden by default on touch / mobile & reduced motion */
+/* Hidden on touch & reduced motion */
 @media (pointer: coarse), (hover: none) {
   .cursorWrapper {
     display: none !important;

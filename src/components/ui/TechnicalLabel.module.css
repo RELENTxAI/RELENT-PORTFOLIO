@@ -42,16 +42,33 @@
   background-color: var(--color-primary);
   border-radius: var(--radius-xs);
   box-shadow: 0 0 8px var(--color-primary);
-  animation: pulseDot 2s infinite ease-in-out;
+  animation: terminalHeartbeat 2.2s infinite ease-in-out;
 }
 
-@keyframes pulseDot {
+@keyframes terminalHeartbeat {
   0%, 100% {
-    opacity: 1;
     transform: scale(1);
+    opacity: 0.85;
+    box-shadow: 0 0 4px var(--color-primary);
+  }
+  12% {
+    transform: scale(1.35);
+    opacity: 1;
+    box-shadow: 0 0 10px var(--color-primary), 0 0 16px rgba(255, 107, 0, 0.6);
+  }
+  24% {
+    transform: scale(1);
+    opacity: 0.85;
+    box-shadow: 0 0 4px var(--color-primary);
+  }
+  36% {
+    transform: scale(1.45);
+    opacity: 1;
+    box-shadow: 0 0 12px var(--color-primary), 0 0 20px rgba(255, 107, 0, 0.7);
   }
   50% {
-    opacity: 0.4;
-    transform: scale(0.85);
+    transform: scale(1);
+    opacity: 0.85;
+    box-shadow: 0 0 4px var(--color-primary);
   }
 }

@@ -38,6 +38,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
+  will-change: transform;
 }
 
 .heroEyebrowReveal {
@@ -60,11 +61,77 @@
   color: var(--color-text-primary);
 }
 
-.titlePrakash {
-  color: var(--color-primary);
-  text-shadow: 0 0 35px rgba(255, 106, 0, 0.45);
+/* =========================================================
+ * STEP 2: HERO TITLE KINETIC REVEAL (OVERFLOW MASK)
+ * translateY(110%) to 0% cubic-bezier(0.16, 1, 0.3, 1)
+ * ========================================================= */
+.heroTitleLine {
+  display: block;
+  overflow: hidden;
+  position: relative;
+  line-height: 1.1;
 }
 
+.titleMaskItem {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: titleKineticReveal 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform;
+}
+
+.titleRudra {
+  animation-delay: 200ms;
+}
+
+.titlePrakash {
+  color: #FF6B00;
+  text-shadow: 0 0 35px rgba(255, 107, 0, 0.55);
+  animation-delay: 350ms;
+  position: relative;
+}
+
+@keyframes titleKineticReveal {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0%);
+  }
+}
+
+/* Micro-chromatic glitch on PRAKASH every 7 seconds (120ms horizontal slice shift) */
+.titlePrakashGlitch {
+  display: inline-block;
+  animation: chromaticGlitch 7s infinite ease-in-out;
+}
+
+@keyframes chromaticGlitch {
+  0%, 97%, 100% {
+    transform: translate(0, 0);
+    filter: none;
+    text-shadow: 0 0 35px rgba(255, 107, 0, 0.55);
+    clip-path: none;
+  }
+  97.6% {
+    transform: translate(-3px, 1px);
+    text-shadow: -2.5px 0 #00E5FF, 2.5px 0 #FF6B00;
+    clip-path: polygon(0 15%, 100% 15%, 100% 45%, 0 45%);
+  }
+  98.4% {
+    transform: translate(3px, -1px);
+    text-shadow: 2px 0 #00E5FF, -2px 0 #FF5500;
+    clip-path: polygon(0 55%, 100% 55%, 100% 85%, 0 85%);
+  }
+  99.2% {
+    transform: translate(-1px, 0);
+    text-shadow: -1px 0 #00E5FF, 1px 0 #FF6B00;
+    clip-path: none;
+  }
+}
+
+/* =========================================================
+ * STEP 3: SUBTITLE & QUOTE FADE WITH TRACKING EXPANSION
+ * ========================================================= */
 .heroRole {
   font-family: var(--font-display);
   font-size: clamp(1rem, 2vw, 1.25rem);
@@ -73,6 +140,22 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   margin-top: var(--space-2);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: subtitleTrackingFade 500ms cubic-bezier(0.16, 1, 0.3, 1) 500ms forwards;
+}
+
+@keyframes subtitleTrackingFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    letter-spacing: 0.09em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.04em;
+  }
 }
 
 .heroDescReveal {
@@ -83,8 +166,24 @@
 .heroMission {
   font-size: var(--text-base);
   color: var(--color-text-secondary);
-  max-width: 580px;
+  max-width: 620px;
   line-height: 1.6;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: quoteTrackingFade 550ms cubic-bezier(0.16, 1, 0.3, 1) 750ms forwards;
+}
+
+@keyframes quoteTrackingFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    letter-spacing: 0.03em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: normal;
+  }
 }
 
 .heroButtonsReveal {
@@ -125,6 +224,10 @@
   gap: var(--space-2);
 }
 
+/* =========================================================
+ * LIVING HUD SCROLL PROMPT MOTION
+ * Infinite vertical float (translateY: 0px to 6px) + wave
+ * ========================================================= */
 .scrollDownIndicator {
   display: flex;
   align-items: center;
@@ -136,17 +239,17 @@
   color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  animation: scrollBob 2.4s ease-in-out infinite;
+  animation: scrollWaveFloat 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
-@keyframes scrollBob {
+@keyframes scrollWaveFloat {
   0%, 100% {
-    transform: translateY(0);
-    opacity: 0.7;
+    transform: translateY(0px);
+    opacity: 0.45;
   }
   50% {
     transform: translateY(6px);
-    opacity: 1;
+    opacity: 0.95;
   }
 }
 
