@@ -28,7 +28,8 @@
 
 .heroGrid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1fr;
+  max-width: 860px;
   gap: var(--space-10);
   align-items: center;
 }
@@ -122,33 +123,6 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-}
-
-.heroRight {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-  animation: heroNexusBloom 850ms var(--ease-out-expo) 250ms backwards;
-}
-
-@keyframes heroNexusBloom {
-  from {
-    opacity: 0;
-    transform: scale(0.94);
-    filter: blur(8px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-    filter: blur(0);
-  }
-}
-
-.heroAsideCard {
-  width: 100%;
-  max-width: 460px;
-  margin-top: var(--space-4);
 }
 
 .scrollDownIndicator {
@@ -561,10 +535,6 @@
   .contactGrid {
     grid-template-columns: 1fr;
   }
-
-  .heroRight {
-    order: -1;
-  }
 }
 
 @media (max-width: 768px) {
@@ -585,7 +555,6 @@
   .heroDescReveal,
   .heroButtonsReveal,
   .heroMetaReveal,
-  .heroRight,
   .scrollDownIndicator {
     animation: none !important;
   }

@@ -25,7 +25,6 @@ import Button from '../components/ui/Button';
 import TechnicalLabel from '../components/ui/TechnicalLabel';
 import StatusIndicator from '../components/ui/StatusIndicator';
 import Card from '../components/ui/Card';
-import NexusCore from '../components/ui/NexusCore';
 import CircularDial from '../components/ui/CircularDial';
 
 // Motion Components (RUDRA // MOTION SYSTEM)
@@ -229,25 +228,6 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
                     </button>
                   )}
                 </div>
-              </div>
-
-              {/* Right Column: Cybernetic Nexus Core with Interactive Telemetry */}
-              <div className={styles.heroRight}>
-                <TiltCard maxTilt={5}>
-                  <NexusCore />
-                </TiltCard>
-
-                {/* Configured Quote HUD Card (Gracefully Hidden if null) */}
-                {siteConfig.quote && (
-                  <HUDFrame cornerMarks={false} className={styles.heroAsideCard}>
-                    <p style={{ fontStyle: 'italic', fontSize: 'var(--text-sm)', color: 'var(--color-text-primary)' }}>
-                      "{siteConfig.quote}"
-                    </p>
-                    <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-primary-bright)', display: 'block', marginTop: 'var(--space-2)' }}>
-                      — {siteConfig.name}
-                    </span>
-                  </HUDFrame>
-                )}
               </div>
             </div>
 
