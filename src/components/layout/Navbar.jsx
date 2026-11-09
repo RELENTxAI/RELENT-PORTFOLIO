@@ -12,6 +12,7 @@ export const Navbar = ({
     { id: 'skills', label: 'Skills', href: '#/skills' },
     { id: 'projects', label: 'Projects', href: '#/projects' },
     { id: 'apps', label: 'Apps', href: '#/apps' },
+    { id: 'services', label: 'Services', href: '#/services' },
     { id: 'contact', label: 'Contact', href: '#/contact' },
   ],
   onSelectSection,

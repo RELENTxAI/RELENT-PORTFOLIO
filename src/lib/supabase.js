@@ -291,4 +291,111 @@ export const appsService = {
   }
 };
 
+/**
+ * ============================================================================
+ * WEBSITE DEVELOPMENT SERVICES & COUPON SYSTEM
+ * ============================================================================
+ */
+export const servicesService = {
+  /**
+   * Validate coupon code and query live slot availability from Supabase RPC
+   * Without reserving the slot.
+   */
+  async validateCoupon(code) {
+    if (!supabase) {
+      return {
+        success: false,
+        error: 'BACKEND_NOT_CONFIGURED',
+        message: 'Backend coupon service is currently not configured.'
+      };
+    }
+
+    const cleanCode = (code || '').trim().toUpperCase();
+    if (!cleanCode) {
+      return {
+        success: false,
+        error: 'EMPTY_CODE',
+        message: 'Please enter a coupon code.'
+      };
+    }
+
+    try {
+      const { data, error } = await supabase.rpc('get_coupon_stats', {
+        p_coupon_code: cleanCode
+      });
+
+      if (error) {
+        console.error('Coupon validation RPC error:', error);
+        return {
+          success: false,
+          error: 'RPC_ERROR',
+          message: error.message || 'Error communicating with validation service.'
+        };
+      }
+
+      if (!data || !data.valid) {
+        return {
+          success: false,
+          error: data?.error || 'INVALID_COUPON',
+          message: data?.message || 'Invalid coupon code.'
+        };
+      }
+
+      return {
+        success: true,
+        ...data
+      };
+    } catch (err) {
+      console.error('Failed to validate coupon:', err);
+      return {
+        success: false,
+        error: 'NETWORK_ERROR',
+        message: 'Unable to reach coupon verification service. Please try again.'
+      };
+    }
+  },
+
+  /**
+   * Atomically reserve a coupon redemption slot in PostgreSQL
+   * Triggered only when customer proceeds with the WhatsApp order.
+   */
+  async reserveCoupon(code, planId, customerContact = null) {
+    if (!supabase) {
+      return {
+        success: false,
+        error: 'BACKEND_NOT_CONFIGURED',
+        message: 'Backend reservation service is not configured.'
+      };
+    }
+
+    const cleanCode = (code || '').trim().toUpperCase();
+
+    try {
+      const { data, error } = await supabase.rpc('reserve_coupon_redemption', {
+        p_coupon_code: cleanCode,
+        p_plan_id: planId,
+        p_customer_contact: customerContact
+      });
+
+      if (error) {
+        console.error('Coupon reservation RPC error:', error);
+        return {
+          success: false,
+          error: 'RPC_ERROR',
+          message: error.message || 'Failed to reserve promotional offer.'
+        };
+      }
+
+      return data;
+    } catch (err) {
+      console.error('Failed to reserve coupon:', err);
+      return {
+        success: false,
+        error: 'NETWORK_ERROR',
+        message: 'Network error during reservation. Please try again.'
+      };
+    }
+  }
+};
+
 export default supabase;

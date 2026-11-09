@@ -1,0 +1,183 @@
+.summaryWrapper {
+  background: rgba(14, 16, 22, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md, 8px);
+  padding: 28px;
+  position: relative;
+}
+
+.summaryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.summaryTitle {
+  font-family: var(--font-sans, system-ui);
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.telemetryTag {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--color-primary, #FF6B00);
+}
+
+/* Key Value Table */
+.summaryTable {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.rowLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rowValue {
+  font-family: var(--font-mono, monospace);
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.discountValue {
+  color: #00E676;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 6px 0;
+}
+
+.totalRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 8px;
+}
+
+.totalLabel {
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.totalAmount {
+  font-family: var(--font-sans, system-ui);
+  font-size: 30px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.totalZero {
+  color: #00E676;
+}
+
+/* Actions */
+.ctaContainer {
+  margin-top: 20px;
+}
+
+.whatsappButton {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 24px;
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #060608;
+  background: #25D366;
+  border: 1px solid #25D366;
+  border-radius: var(--radius-sm, 6px);
+  cursor: pointer;
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 18px rgba(37, 211, 102, 0.3);
+}
+
+.whatsappButton:hover:not(:disabled) {
+  background: #2ee673;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
+}
+
+.whatsappButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.couponCtaHighlight {
+  background: var(--color-primary, #FF6B00);
+  border-color: var(--color-primary, #FF6B00);
+  box-shadow: 0 4px 18px rgba(255, 107, 0, 0.35);
+}
+
+.couponCtaHighlight:hover:not(:disabled) {
+  background: #FF8533;
+  box-shadow: 0 6px 24px rgba(255, 107, 0, 0.5);
+}
+
+.disclaimerText {
+  margin-top: 14px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.45);
+  font-family: var(--font-mono, monospace);
+  text-align: center;
+}
+
+/* Fallback Link */
+.fallbackNotice {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fallbackLink {
+  color: #25D366;
+  font-family: var(--font-mono, monospace);
+  font-weight: 700;
+  text-decoration: underline;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fallbackLink:hover {
+  color: #2ee673;
+}

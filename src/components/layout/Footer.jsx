@@ -19,6 +19,10 @@ export const Footer = () => {
             </div>
 
             <div className={styles.linkGroup}>
+              <a href="#/services" className={styles.footerLink} data-cursor="interactive">
+                Services
+              </a>
+              <span className={styles.separator}>•</span>
               <a href="#/privacy" className={styles.footerLink} data-cursor="interactive">
                 Privacy Policy
               </a>

@@ -6,6 +6,7 @@ import ProjectDetail from './pages/ProjectDetail';
 import AppStore from './pages/AppStore';
 import AppDetail from './pages/AppDetail';
 import FoundationPreview from './pages/FoundationPreview';
+import Services from './pages/Services';
 import PrivacyPolicy from './pages/legal/PrivacyPolicy';
 import TermsOfService from './pages/legal/TermsOfService';
 import AdminLogin from './pages/admin/AdminLogin';
@@ -49,6 +50,10 @@ const parseHash = (hash) => {
 
   if (clean === 'terms') {
     return { view: 'terms', slug: null, anchor: null };
+  }
+
+  if (clean === 'services') {
+    return { view: 'services', slug: null, anchor: null };
   }
 
   if (clean === 'projects') {
@@ -160,6 +165,8 @@ export const AppContent = () => {
         return <PrivacyPolicy onNavigate={navigate} />;
       case 'terms':
         return <TermsOfService onNavigate={navigate} />;
+      case 'services':
+        return <Services onNavigate={navigate} />;
       case 'home':
       default:
         return (
@@ -281,6 +288,26 @@ export const AppContent = () => {
           data-cursor="interactive"
         >
           APP STORE
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate('services')}
+          style={{
+            background: routeState.view === 'services' ? 'var(--color-primary)' : 'transparent',
+            color: routeState.view === 'services' ? '#050505' : 'var(--color-text-secondary)',
+            border: 'none',
+            borderRadius: '2px',
+            padding: '3px 8px',
+            fontSize: '11px',
+            fontWeight: 700,
+            cursor: 'pointer',
+            fontFamily: 'var(--font-mono)',
+            transition: 'all 150ms ease'
+          }}
+          data-cursor="interactive"
+        >
+          SERVICES
         </button>
 
         <button
