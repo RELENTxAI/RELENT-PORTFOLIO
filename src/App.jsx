@@ -1,44 +1,116 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Home from './pages/Home';
+import Projects from './pages/Projects';
+import ProjectDetail from './pages/ProjectDetail';
+import AppStore from './pages/AppStore';
+import AppDetail from './pages/AppDetail';
 import FoundationPreview from './pages/FoundationPreview';
 import CustomCursor from './components/motion/CustomCursor';
 import BackgroundEngine from './components/motion/BackgroundEngine';
 
+/**
+ * Hash Route Parser
+ * Supports:
+ * - #/home, #/about, #/skills, #/contact, empty => Home view (with scroll targeting)
+ * - #/projects => Projects catalog view
+ * - #/projects/:slug => Dedicated Project Detail view
+ * - #/apps => Personal App Store view
+ * - #/apps/:slug => Dedicated App Detail view
+ * - #/preview => Phase 1 Foundation Preview view
+ */
+const parseHash = (hash) => {
+  const clean = hash.replace(/^#\/?/, '').trim();
+
+  if (clean === 'preview') {
+    return { view: 'preview', slug: null, anchor: null };
+  }
+
+  if (clean === 'projects') {
+    return { view: 'projects', slug: null, anchor: null };
+  }
+
+  if (clean.startsWith('projects/')) {
+    const slug = clean.slice('projects/'.length).replace(/\/$/, '');
+    return { view: 'project-detail', slug, anchor: null };
+  }
+
+  if (clean === 'apps') {
+    return { view: 'apps', slug: null, anchor: null };
+  }
+
+  if (clean.startsWith('apps/')) {
+    const slug = clean.slice('apps/'.length).replace(/\/$/, '');
+    return { view: 'app-detail', slug, anchor: null };
+  }
+
+  // Anchor sections on Home
+  const validAnchors = ['home', 'about', 'skills', 'projects', 'apps', 'contact'];
+  const anchor = validAnchors.includes(clean) ? clean : 'home';
+
+  return { view: 'home', slug: null, anchor };
+};
+
 export const App = () => {
-  // Support hash routing: '#preview' loads the Phase 1 Foundation Preview
-  const [currentView, setCurrentView] = useState(() => {
-    return window.location.hash === '#preview' ? 'preview' : 'home';
-  });
+  const [routeState, setRouteState] = useState(() =>
+    parseHash(window.location.hash)
+  );
 
   const [isTransitioning, setIsTransitioning] = useState(false);
 
+  // Synchronize hash routing
   useEffect(() => {
     const handleHashChange = () => {
-      if (window.location.hash === '#preview') {
-        setCurrentView('preview');
-      } else if (window.location.hash === '' || window.location.hash.startsWith('#home')) {
-        setCurrentView('home');
-      }
+      const parsed = parseHash(window.location.hash);
+      setIsTransitioning(true);
+
+      setTimeout(() => {
+        setRouteState(parsed);
+        setIsTransitioning(false);
+
+        // If it's an anchor on the home page, scroll to it; otherwise scroll to top
+        if (parsed.view === 'home' && parsed.anchor && parsed.anchor !== 'home') {
+          const el = document.getElementById(parsed.anchor);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }, 120);
     };
 
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const switchView = (view) => {
-    if (view === currentView) return;
-    setIsTransitioning(true);
+  const navigate = useCallback((path) => {
+    const formatted = path.startsWith('#') ? path : `#/${path.replace(/^\//, '')}`;
+    window.location.hash = formatted;
+  }, []);
 
-    setTimeout(() => {
-      setCurrentView(view);
-      if (view === 'preview') {
-        window.location.hash = 'preview';
-      } else {
-        window.location.hash = 'home';
-      }
-      setIsTransitioning(false);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }, 180);
+  // Render the active view
+  const renderView = () => {
+    switch (routeState.view) {
+      case 'projects':
+        return <Projects onNavigate={navigate} />;
+      case 'project-detail':
+        return <ProjectDetail slug={routeState.slug} onNavigate={navigate} />;
+      case 'apps':
+        return <AppStore onNavigate={navigate} />;
+      case 'app-detail':
+        return <AppDetail slug={routeState.slug} onNavigate={navigate} />;
+      case 'preview':
+        return <FoundationPreview />;
+      case 'home':
+      default:
+        return (
+          <Home
+            initialAnchor={routeState.anchor}
+            onOpenFoundationPreview={() => navigate('preview')}
+            onNavigate={navigate}
+          />
+        );
+    }
   };
 
   return (
@@ -53,47 +125,46 @@ export const App = () => {
       <div
         style={{
           opacity: isTransitioning ? 0 : 1,
-          transform: isTransitioning ? 'scale(0.995)' : 'scale(1)',
-          transition: 'opacity 180ms ease, transform 180ms ease',
+          transform: isTransitioning ? 'scale(0.997)' : 'scale(1)',
+          transition: 'opacity 140ms ease, transform 140ms ease',
           minHeight: '100vh'
         }}
       >
-        {currentView === 'home' ? (
-          <Home onOpenFoundationPreview={() => switchView('preview')} />
-        ) : (
-          <FoundationPreview />
-        )}
+        {renderView()}
       </div>
 
-      {/* Floating HUD View Switcher in Development */}
+      {/* Quick Navigation HUD Telemetry Bar */}
       <aside
         style={{
           position: 'fixed',
-          bottom: '16px',
-          right: '16px',
+          bottom: '12px',
+          right: '12px',
           zIndex: 9999,
-          background: 'rgba(5, 5, 5, 0.92)',
+          background: 'rgba(5, 5, 5, 0.94)',
           border: '1px solid var(--color-border)',
           borderRadius: 'var(--radius-sm)',
-          padding: '6px 12px',
+          padding: '4px 8px',
           backdropFilter: 'blur(12px)',
           display: 'flex',
           alignItems: 'center',
-          gap: '8px',
-          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.7)',
-          userSelect: 'none'
+          gap: '6px',
+          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.8)',
+          userSelect: 'none',
+          maxWidth: 'calc(100vw - 24px)',
+          overflowX: 'auto'
         }}
-        aria-label="Development Phase Switcher"
+        aria-label="Navigation & Phase Bar"
       >
         <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--color-text-muted)' }}>
-          VIEW:
+          NAV:
         </span>
+
         <button
           type="button"
-          onClick={() => switchView('home')}
+          onClick={() => navigate('home')}
           style={{
-            background: currentView === 'home' ? 'var(--color-primary)' : 'transparent',
-            color: currentView === 'home' ? '#050505' : 'var(--color-text-secondary)',
+            background: routeState.view === 'home' ? 'var(--color-primary)' : 'transparent',
+            color: routeState.view === 'home' ? '#050505' : 'var(--color-text-secondary)',
             border: 'none',
             borderRadius: '2px',
             padding: '3px 8px',
@@ -105,14 +176,15 @@ export const App = () => {
           }}
           data-cursor="interactive"
         >
-          HOME (PHASE 2.5)
+          HOME
         </button>
+
         <button
           type="button"
-          onClick={() => switchView('preview')}
+          onClick={() => navigate('projects')}
           style={{
-            background: currentView === 'preview' ? 'var(--color-primary)' : 'transparent',
-            color: currentView === 'preview' ? '#050505' : 'var(--color-text-secondary)',
+            background: routeState.view === 'projects' || routeState.view === 'project-detail' ? 'var(--color-primary)' : 'transparent',
+            color: routeState.view === 'projects' || routeState.view === 'project-detail' ? '#050505' : 'var(--color-text-secondary)',
             border: 'none',
             borderRadius: '2px',
             padding: '3px 8px',
@@ -124,7 +196,47 @@ export const App = () => {
           }}
           data-cursor="interactive"
         >
-          SPECS (PHASE 1)
+          PROJECTS
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate('apps')}
+          style={{
+            background: routeState.view === 'apps' || routeState.view === 'app-detail' ? 'var(--color-primary)' : 'transparent',
+            color: routeState.view === 'apps' || routeState.view === 'app-detail' ? '#050505' : 'var(--color-text-secondary)',
+            border: 'none',
+            borderRadius: '2px',
+            padding: '3px 8px',
+            fontSize: '11px',
+            fontWeight: 700,
+            cursor: 'pointer',
+            fontFamily: 'var(--font-mono)',
+            transition: 'all 150ms ease'
+          }}
+          data-cursor="interactive"
+        >
+          APP STORE
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate('preview')}
+          style={{
+            background: routeState.view === 'preview' ? 'var(--color-primary)' : 'transparent',
+            color: routeState.view === 'preview' ? '#050505' : 'var(--color-text-secondary)',
+            border: 'none',
+            borderRadius: '2px',
+            padding: '3px 8px',
+            fontSize: '11px',
+            fontWeight: 700,
+            cursor: 'pointer',
+            fontFamily: 'var(--font-mono)',
+            transition: 'all 150ms ease'
+          }}
+          data-cursor="interactive"
+        >
+          SPECS
         </button>
       </aside>
     </>

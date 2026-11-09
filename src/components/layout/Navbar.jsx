@@ -6,12 +6,12 @@ import styles from './Navbar.module.css';
 export const Navbar = ({
   activeSection = 'home',
   items = [
-    { id: 'home', label: 'Home', href: '#home' },
-    { id: 'about', label: 'About', href: '#about' },
-    { id: 'skills', label: 'Skills', href: '#skills' },
-    { id: 'projects', label: 'Projects', href: '#projects' },
-    { id: 'apps', label: 'Apps', href: '#apps' },
-    { id: 'contact', label: 'Contact', href: '#contact' },
+    { id: 'home', label: 'Home', href: '#/home' },
+    { id: 'about', label: 'About', href: '#/about' },
+    { id: 'skills', label: 'Skills', href: '#/skills' },
+    { id: 'projects', label: 'Projects', href: '#/projects' },
+    { id: 'apps', label: 'Apps', href: '#/apps' },
+    { id: 'contact', label: 'Contact', href: '#/contact' },
   ],
   onSelectSection,
 }) => {
@@ -71,7 +71,7 @@ export const Navbar = ({
         <div className={styles.inner}>
           {/* Brand Identity */}
           <a
-            href="#home"
+            href="#/home"
             className={styles.brand}
             aria-label="Rudra Prakash Home"
             onClick={() => handleLinkClick('home')}

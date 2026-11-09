@@ -43,20 +43,30 @@ import skillsData from '../data/skillsData';
 import styles from './Home.module.css';
 
 const HOME_NAV_ITEMS = [
-  { id: 'home', label: 'Home', href: '#home' },
-  { id: 'about', label: 'About', href: '#about' },
-  { id: 'skills', label: 'Skills', href: '#skills' },
-  { id: 'projects', label: 'Projects', href: '#projects' },
-  { id: 'apps', label: 'Apps', href: '#apps' },
-  { id: 'contact', label: 'Contact', href: '#contact' },
+  { id: 'home', label: 'Home', href: '#/home' },
+  { id: 'about', label: 'About', href: '#/about' },
+  { id: 'skills', label: 'Skills', href: '#/skills' },
+  { id: 'projects', label: 'Projects', href: '#/projects' },
+  { id: 'apps', label: 'Apps', href: '#/apps' },
+  { id: 'contact', label: 'Contact', href: '#/contact' },
 ];
 
-export const Home = ({ onOpenFoundationPreview }) => {
-  const [activeSection, setActiveSection] = useState('home');
+export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => {
+  const [activeSection, setActiveSection] = useState(initialAnchor || 'home');
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [contactMessage, setContactMessage] = useState('');
+
+  // Scroll to initial anchor if specified
+  useEffect(() => {
+    if (initialAnchor && initialAnchor !== 'home') {
+      const el = document.getElementById(initialAnchor);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }, [initialAnchor]);
 
   // ScrollSpy via IntersectionObserver
   useEffect(() => {
@@ -403,34 +413,66 @@ export const Home = ({ onOpenFoundationPreview }) => {
                             ))}
                           </div>
 
-                          {project.repoUrl ? (
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
                             <a
-                              href={project.repoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
+                              href={`#/projects/${project.slug}`}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                if (onNavigate) onNavigate(`projects/${project.slug}`);
+                                else window.location.hash = `#/projects/${project.slug}`;
+                              }}
                               style={{
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '4px',
                                 fontFamily: 'var(--font-mono)',
                                 fontSize: 'var(--text-xs)',
-                                color: 'var(--color-primary-bright)'
+                                color: 'var(--color-primary-bright)',
+                                fontWeight: 700
                               }}
                               data-cursor="interactive"
                             >
-                              <FolderGit2 size={14} /> Repository <ExternalLink size={12} />
+                              View Details <ArrowRight size={12} />
                             </a>
-                          ) : (
-                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>
-                              STAGING REPO
-                            </span>
-                          )}
+
+                            {project.repoUrl ? (
+                              <a
+                                href={project.repoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '4px',
+                                  fontFamily: 'var(--font-mono)',
+                                  fontSize: 'var(--text-xs)',
+                                  color: 'var(--color-text-muted)'
+                                }}
+                                data-cursor="interactive"
+                              >
+                                <FolderGit2 size={13} /> <ExternalLink size={11} />
+                              </a>
+                            ) : null}
+                          </div>
                         </div>
                       </div>
                     </Card>
                   </TiltCard>
                 </ScrollReveal>
               ))}
+            </div>
+
+            <div style={{ marginTop: 'var(--space-8)', textAlign: 'center' }}>
+              <Button
+                variant="primary"
+                rightIcon={<ArrowRight size={16} />}
+                onClick={() => {
+                  if (onNavigate) onNavigate('projects');
+                  else window.location.hash = '#/projects';
+                }}
+              >
+                View Full Projects Catalog ({projectsData.length} Case Studies)
+              </Button>
             </div>
           </Container>
         </section>
@@ -504,7 +546,18 @@ export const Home = ({ onOpenFoundationPreview }) => {
                       </div>
 
                       <div style={{ display: 'flex', gap: 'var(--space-4)', flexWrap: 'wrap', alignItems: 'center' }}>
-                        <Button variant="secondary" disabled leftIcon={<Lock size={14} />}>
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          rightIcon={<ArrowRight size={14} />}
+                          onClick={() => {
+                            if (onNavigate) onNavigate(`apps/${app.slug}`);
+                            else window.location.hash = `#/apps/${app.slug}`;
+                          }}
+                        >
+                          View Klyro Specifications
+                        </Button>
+                        <Button variant="secondary" size="sm" disabled leftIcon={<Lock size={14} />}>
                           APK Build Coming Soon
                         </Button>
                         <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)' }}>
@@ -558,6 +611,19 @@ export const Home = ({ onOpenFoundationPreview }) => {
                   </HUDFrame>
                 </TiltCard>
               </ScrollReveal>
+            </div>
+
+            <div style={{ marginTop: 'var(--space-8)', textAlign: 'center' }}>
+              <Button
+                variant="primary"
+                rightIcon={<ArrowRight size={16} />}
+                onClick={() => {
+                  if (onNavigate) onNavigate('apps');
+                  else window.location.hash = '#/apps';
+                }}
+              >
+                Enter Personal App Store Catalog
+              </Button>
             </div>
           </Container>
         </section>
