@@ -25,7 +25,7 @@ import Button from '../components/ui/Button';
 import TechnicalLabel from '../components/ui/TechnicalLabel';
 import StatusIndicator from '../components/ui/StatusIndicator';
 import Card from '../components/ui/Card';
-import HalftonePortrait from '../components/ui/HalftonePortrait';
+import NexusCore from '../components/ui/NexusCore';
 import CircularDial from '../components/ui/CircularDial';
 
 // Motion Components (RUDRA // MOTION SYSTEM)
@@ -231,12 +231,11 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
                 </div>
               </div>
 
-              {/* Right Column: Monochrome Halftone Portrait with Orbital HUD Rings */}
+              {/* Right Column: Cybernetic Nexus Core with Interactive Telemetry */}
               <div className={styles.heroRight}>
-                <HalftonePortrait
-                  imageSrc={siteConfig.portraitImage}
-                  alt="Rudra Prakash - Creator & Developer"
-                />
+                <TiltCard maxTilt={5}>
+                  <NexusCore />
+                </TiltCard>
 
                 {/* Configured Quote HUD Card (Gracefully Hidden if null) */}
                 {siteConfig.quote && (

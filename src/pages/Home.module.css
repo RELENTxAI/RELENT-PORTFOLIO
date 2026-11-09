@@ -129,14 +129,14 @@
   flex-direction: column;
   align-items: center;
   position: relative;
-  animation: heroPortraitBloom 850ms var(--ease-out-expo) 250ms backwards;
+  animation: heroNexusBloom 850ms var(--ease-out-expo) 250ms backwards;
 }
 
-@keyframes heroPortraitBloom {
+@keyframes heroNexusBloom {
   from {
     opacity: 0;
-    transform: scale(0.92);
-    filter: blur(10px);
+    transform: scale(0.94);
+    filter: blur(8px);
   }
   to {
     opacity: 1;

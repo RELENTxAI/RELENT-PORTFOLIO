@@ -14,10 +14,6 @@ export const siteConfig = {
   // Editorial Introduction (Editable Placeholder)
   bio: "I'm Rudra Prakash, a developer and AI creator passionate about building useful software, modern digital interfaces, and intelligent video tools. My work blends software engineering, emerging AI workflows, and clean execution.",
 
-  // Portrait Image Path (Place your real photo in public/profile.jpg or update this path)
-  // When null, a stylized sci-fi HUD silhouette placeholder with halftone overlay is displayed.
-  portraitImage: null,
-
   // Verified / Configured Metric Counters
   // Set value to null if real verified data is not yet available; the UI will gracefully hide it.
   metrics: [
