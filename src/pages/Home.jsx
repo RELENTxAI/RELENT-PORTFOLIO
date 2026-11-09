@@ -192,87 +192,95 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
         {/* ========================================================= */}
         <section id="home" className={styles.heroSection}>
           <Container size="default">
-            <div className={styles.heroGrid}>
-              {/* Left Column: Identity, Roles & CTA with Cockpit Parallax */}
-              <div ref={heroLeftRef} className={styles.heroLeft}>
-                <div className={styles.heroEyebrowReveal}>
-                  <TechnicalLabel indicator="pulse" color="primary">
-                    <TextScramble text="CREATOR PORTFOLIO // SYSTEM ACTIVE" delayMs={0} durationMs={450} />
-                  </TechnicalLabel>
-                </div>
+            {/* Centerpiece Name Typography Composition with Cockpit Parallax */}
+            <div ref={heroLeftRef} className={styles.heroCentered}>
+              {/* Subtle Ambient Energy Field behind the centered name */}
+              <div className={styles.heroAuraBackdrop} aria-hidden="true" />
 
-                <div className={styles.heroTitleReveal}>
-                  <h1 className={styles.heroTitle}>
+              {/* 1. Uppercase Subtitle / Tag */}
+              <div className={styles.heroEyebrowReveal}>
+                <TechnicalLabel indicator="pulse" color="primary">
+                  <TextScramble text="CREATOR PORTFOLIO // SYSTEM ACTIVE" delayMs={0} durationMs={450} />
+                </TechnicalLabel>
+              </div>
+
+              {/* 2. Primary Centerpiece Name Typography */}
+              <div className={styles.heroTitleReveal}>
+                <h1 className={styles.heroTitleCentered}>
+                  <span className={styles.nameLightSweep}>
                     <span className={styles.heroTitleLine}>
                       <span className={`${styles.titleMaskItem} ${styles.titleRudra}`}>
-                        RUDRA
+                        <span className={styles.nameRudra}>RUDRA</span>
                       </span>
                     </span>
                     <span className={styles.heroTitleLine}>
                       <span className={`${styles.titleMaskItem} ${styles.titlePrakash}`}>
-                        <span className={styles.titlePrakashGlitch}>PRAKASH</span>
+                        <span className={`${styles.titlePrakashGlitch} ${styles.namePrakash}`}>PRAKASH</span>
                       </span>
                     </span>
-                  </h1>
-                  <p className={styles.heroRole}>{siteConfig.roleHeadline}</p>
-                </div>
+                  </span>
+                </h1>
+                <p className={styles.heroRole}>{siteConfig.roleHeadline}</p>
+              </div>
 
-                <div className={styles.heroDescReveal}>
-                  <p className={styles.heroMission}>"{siteConfig.tagline}"</p>
-                </div>
+              {/* 3. Supporting Mission Statement */}
+              <div className={styles.heroDescReveal}>
+                <p className={styles.heroMission}>"{siteConfig.tagline}"</p>
+              </div>
 
-                <div className={styles.heroButtonsReveal}>
-                  <MagneticElement strength={0.25} maxOffset={6}>
-                    <Button
-                      variant="primary"
-                      rightIcon={<ArrowRight size={16} />}
-                      onClick={() => scrollToSection('projects')}
-                      onMouseEnter={() => play('hover')}
-                    >
-                      Explore Projects
-                    </Button>
-                  </MagneticElement>
+              {/* 4. Refined CTA Buttons Stagger */}
+              <div className={styles.heroButtonsReveal}>
+                <MagneticElement strength={0.25} maxOffset={6}>
+                  <Button
+                    variant="primary"
+                    rightIcon={<ArrowRight size={16} />}
+                    onClick={() => scrollToSection('projects')}
+                    onMouseEnter={() => play('hover')}
+                  >
+                    Explore Projects
+                  </Button>
+                </MagneticElement>
 
-                  <MagneticElement strength={0.25} maxOffset={6}>
-                    <Button
-                      variant="secondary"
-                      rightIcon={<Smartphone size={16} />}
-                      onClick={() => scrollToSection('apps')}
-                      onMouseEnter={() => play('hover')}
-                    >
-                      My Apps Store
-                    </Button>
-                  </MagneticElement>
-                </div>
+                <MagneticElement strength={0.25} maxOffset={6}>
+                  <Button
+                    variant="secondary"
+                    rightIcon={<Smartphone size={16} />}
+                    onClick={() => scrollToSection('apps')}
+                    onMouseEnter={() => play('hover')}
+                  >
+                    My Apps Store
+                  </Button>
+                </MagneticElement>
+              </div>
 
-                <div className={styles.heroMetaReveal}>
-                  <div className={styles.metaItem}>
-                    <Terminal size={14} aria-hidden="true" />
-                    <TextScramble text="SYS.VER // ASTRA // MOTION 2.5" delayMs={60} durationMs={450} />
-                  </div>
-                  <div className={styles.metaItem}>
-                    <Cpu size={14} aria-hidden="true" />
-                    <TextScramble text="PLATFORM // ANDROID + WEB" delayMs={120} durationMs={450} />
-                  </div>
-                  {onOpenFoundationPreview && (
-                    <button
-                      type="button"
-                      onClick={onOpenFoundationPreview}
-                      style={{
-                        background: 'none',
-                        border: 'none',
-                        color: 'var(--color-primary-bright)',
-                        cursor: 'pointer',
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: 'var(--text-xs)',
-                        textDecoration: 'underline'
-                      }}
-                      data-cursor="interactive"
-                    >
-                      <TextScramble text="[PHASE 1 SPECS]" delayMs={180} durationMs={450} />
-                    </button>
-                  )}
+              {/* 5. Telemetry Meta Info */}
+              <div className={styles.heroMetaReveal}>
+                <div className={styles.metaItem}>
+                  <Terminal size={14} aria-hidden="true" />
+                  <TextScramble text="SYS.VER // ASTRA // MOTION 2.5" delayMs={60} durationMs={450} />
                 </div>
+                <div className={styles.metaItem}>
+                  <Cpu size={14} aria-hidden="true" />
+                  <TextScramble text="PLATFORM // ANDROID + WEB" delayMs={120} durationMs={450} />
+                </div>
+                {onOpenFoundationPreview && (
+                  <button
+                    type="button"
+                    onClick={onOpenFoundationPreview}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: 'var(--color-primary-bright)',
+                      cursor: 'pointer',
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: 'var(--text-xs)',
+                      textDecoration: 'underline'
+                    }}
+                    data-cursor="interactive"
+                  >
+                    <TextScramble text="[PHASE 1 SPECS]" delayMs={180} durationMs={450} />
+                  </button>
+                )}
               </div>
             </div>
 

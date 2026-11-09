@@ -1,0 +1,26 @@
+.progressTrack {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: transparent;
+  z-index: 99999;
+  pointer-events: none;
+}
+
+.progressBar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #FF5500 0%, #FF6B00 60%, #FF8533 100%);
+  transform-origin: 0 0;
+  transform: scaleX(0);
+  box-shadow: 0 0 10px rgba(255, 107, 0, 0.75), 0 0 4px #FF6B00;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressTrack {
+    display: none !important;
+  }
+}

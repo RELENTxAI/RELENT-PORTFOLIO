@@ -12,6 +12,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { SoundProvider, useSound } from './context/SoundContext';
 import CustomCursor from './components/motion/CustomCursor';
 import BackgroundEngine from './components/motion/BackgroundEngine';
+import ScrollProgress from './components/motion/ScrollProgress';
 
 /**
  * Hash Route Parser
@@ -166,6 +167,9 @@ export const AppContent = () => {
 
       {/* Signature Motion Layer: Precision Multi-State Custom Cursor */}
       <CustomCursor />
+
+      {/* Signature Motion Layer: Fluid Scroll Progress Indicator */}
+      <ScrollProgress />
 
       {/* Viewport with Page Transition */}
       <div

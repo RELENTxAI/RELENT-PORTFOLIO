@@ -19,46 +19,138 @@
 
 /* HERO SECTION */
 .heroSection {
-  padding-top: var(--space-12);
+  padding-top: var(--space-16);
   padding-bottom: var(--space-20);
   border-bottom: 1px solid var(--color-border-subtle);
   position: relative;
   overflow: hidden;
 }
 
-.heroGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  max-width: 860px;
-  gap: var(--space-10);
-  align-items: center;
-}
-
-.heroLeft {
+/* =========================================================
+ * PHASE 2: CENTERED SIGNATURE NAME COMPOSITION
+ * Primary Visual Centerpiece of the Home Page
+ * ========================================================= */
+.heroCentered {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  align-items: center;
+  text-align: center;
+  max-width: 960px;
+  margin: 0 auto;
+  gap: var(--space-5);
+  position: relative;
+  z-index: 2;
   will-change: transform;
+}
+
+/* Subtle Energy Field behind the centered name */
+.heroAuraBackdrop {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  height: 320px;
+  background: radial-gradient(ellipse at center, rgba(255, 107, 0, 0.18) 0%, rgba(255, 85, 0, 0.05) 50%, transparent 72%);
+  filter: blur(55px);
+  pointer-events: none;
+  z-index: -1;
+  animation: heroAuraPulse 6s ease-in-out infinite;
+}
+
+@keyframes heroAuraPulse {
+  0%, 100% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
 }
 
 .heroEyebrowReveal {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-3);
   animation: textMaskReveal 550ms var(--ease-out-expo) 100ms backwards;
 }
 
 .heroTitleReveal {
   position: relative;
+  width: 100%;
 }
 
-.heroTitle {
+.heroTitleCentered {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+  font-size: clamp(3.25rem, 8vw, 6rem);
   font-weight: 800;
   line-height: 1.05;
-  letter-spacing: -0.03em;
-  color: var(--color-text-primary);
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  flex-wrap: wrap;
+}
+
+.nameRudra {
+  color: #FFFFFF;
+  display: inline-block;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+}
+
+.namePrakash {
+  color: #FF6B00;
+  display: inline-block;
+  position: relative;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 38px rgba(255, 107, 0, 0.65), 0 0 80px rgba(255, 85, 0, 0.3);
+}
+
+/* Subtle amber light sweep across the name */
+.nameLightSweep {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+.nameLightSweep::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 35%,
+    rgba(255, 107, 0, 0.6) 50%,
+    rgba(255, 255, 255, 0.3) 65%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: nameSweepPass 5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: 1.8s;
+}
+
+@keyframes nameSweepPass {
+  0% {
+    left: -120%;
+  }
+  30%, 100% {
+    left: 220%;
+  }
 }
 
 /* =========================================================
@@ -75,7 +167,7 @@
 .titleMaskItem {
   display: inline-block;
   transform: translateY(110%);
-  animation: titleKineticReveal 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: titleKineticReveal 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform;
 }
 
@@ -85,7 +177,6 @@
 
 .titlePrakash {
   color: #FF6B00;
-  text-shadow: 0 0 35px rgba(255, 107, 0, 0.55);
   animation-delay: 350ms;
   position: relative;
 }
@@ -109,7 +200,7 @@
   0%, 97%, 100% {
     transform: translate(0, 0);
     filter: none;
-    text-shadow: 0 0 35px rgba(255, 107, 0, 0.55);
+    text-shadow: 0 0 38px rgba(255, 107, 0, 0.65), 0 0 80px rgba(255, 85, 0, 0.3);
     clip-path: none;
   }
   97.6% {
@@ -136,10 +227,10 @@
   font-family: var(--font-display);
   font-size: clamp(1rem, 2vw, 1.25rem);
   font-weight: 600;
-  color: var(--color-text-secondary);
-  letter-spacing: 0.04em;
+  color: #D1D1D6;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-top: var(--space-2);
+  margin-top: var(--space-3);
   opacity: 0;
   transform: translateY(8px);
   animation: subtitleTrackingFade 500ms cubic-bezier(0.16, 1, 0.3, 1) 500ms forwards;
@@ -149,25 +240,26 @@
   from {
     opacity: 0;
     transform: translateY(8px);
-    letter-spacing: 0.09em;
+    letter-spacing: 0.12em;
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.08em;
   }
 }
 
 .heroDescReveal {
   position: relative;
-  margin-top: var(--space-3);
+  width: 100%;
 }
 
 .heroMission {
-  font-size: var(--text-base);
+  font-size: clamp(var(--text-base), 1.6vw, var(--text-lg));
   color: var(--color-text-secondary);
-  max-width: 620px;
-  line-height: 1.6;
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.65;
   opacity: 0;
   transform: translateY(10px);
   animation: quoteTrackingFade 550ms cubic-bezier(0.16, 1, 0.3, 1) 750ms forwards;
@@ -189,22 +281,27 @@
 .heroButtonsReveal {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-4);
   flex-wrap: wrap;
-  animation: heroFadeUp 600ms var(--ease-out-expo) 480ms backwards;
+  margin-top: var(--space-2);
+  animation: heroFadeUp 600ms var(--ease-out-expo) 900ms backwards;
 }
 
 .heroMetaReveal {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-6);
   padding-top: var(--space-4);
   border-top: 1px solid var(--color-border-subtle);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--color-text-muted);
-  animation: heroFadeUp 600ms var(--ease-out-expo) 600ms backwards;
+  animation: heroFadeUp 600ms var(--ease-out-expo) 1100ms backwards;
   flex-wrap: wrap;
+  width: 100%;
+  max-width: 680px;
 }
 
 @keyframes heroFadeUp {
@@ -658,7 +755,14 @@
   .heroDescReveal,
   .heroButtonsReveal,
   .heroMetaReveal,
-  .scrollDownIndicator {
+  .scrollDownIndicator,
+  .heroAuraBackdrop,
+  .nameLightSweep::after,
+  .titleMaskItem,
+  .titlePrakashGlitch {
     animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }
