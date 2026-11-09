@@ -95,7 +95,9 @@ export const ProjectFormModal = ({ project, isOpen, onClose, onSave }) => {
       short_description: shortDesc.trim() || null,
       full_description: fullDesc.trim() || null,
       live_url: liveUrl.trim() || null,
+      live_demo_url: liveUrl.trim() || null,
       repo_url: repoUrl.trim() || null,
+      github_url: repoUrl.trim() || null,
       note: note.trim() || null
     };
 

@@ -262,26 +262,6 @@ export const AppContent = () => {
 
         <button
           type="button"
-          onClick={() => navigate(isAdminRoute ? 'home' : 'admin')}
-          style={{
-            background: isAdminRoute ? '#22c55e' : 'transparent',
-            color: isAdminRoute ? '#050505' : 'var(--color-primary-bright)',
-            border: '1px solid rgba(255, 106, 0, 0.3)',
-            borderRadius: '2px',
-            padding: '2px 8px',
-            fontSize: '11px',
-            fontWeight: 700,
-            cursor: 'pointer',
-            fontFamily: 'var(--font-mono)',
-            transition: 'all 150ms ease'
-          }}
-          data-cursor="interactive"
-        >
-          ADMIN
-        </button>
-
-        <button
-          type="button"
           onClick={() => navigate('preview')}
           style={{
             background: routeState.view === 'preview' ? 'var(--color-primary)' : 'transparent',

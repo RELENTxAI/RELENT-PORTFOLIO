@@ -98,6 +98,9 @@ export const AppFormModal = ({ app, isOpen, onClose, onSave }) => {
       planned_release: plannedRelease.trim() || null,
       short_description: shortDesc.trim() || null,
       full_description: fullDesc.trim() || null,
+      description: shortDesc.trim() || null,
+      version: currentVersion.trim() || null,
+      release_status: status,
       features: featuresStr
         .split('\n')
         .map((f) => f.trim())
