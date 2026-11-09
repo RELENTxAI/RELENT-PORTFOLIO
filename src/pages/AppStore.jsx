@@ -27,20 +27,35 @@ import TextScramble from '../components/motion/TextScramble';
 import TravelingBeam from '../components/motion/TravelingBeam';
 
 import { appsData, appCategories } from '../data/appsData';
+import { appsService } from '../lib/supabase';
 import styles from './AppStore.module.css';
 
 export const AppStore = ({ onNavigate }) => {
+  const [appsList, setAppsList] = useState(appsData);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    let isMounted = true;
+    appsService.getPublicApps().then((data) => {
+      if (isMounted && data && data.length > 0) {
+        setAppsList(data);
+      }
+    }).catch((err) => {
+      console.warn('App store fetch notice:', err);
+    });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const filteredApps = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
 
-    return appsData.filter((app) => {
+    return appsList.filter((app) => {
       const categoryMatch =
         selectedCategory === 'All' || app.category === selectedCategory;
 
@@ -49,7 +64,7 @@ export const AppStore = ({ onNavigate }) => {
 
       const inName = app.name?.toLowerCase().includes(q);
       const inTagline = app.tagline?.toLowerCase().includes(q);
-      const inDesc = (app.shortDescription || app.description || '')
+      const inDesc = (app.short_description || app.shortDescription || app.description || '')
         .toLowerCase()
         .includes(q);
       const inFeatures = (app.features || []).some((f) =>
@@ -58,7 +73,7 @@ export const AppStore = ({ onNavigate }) => {
 
       return inName || inTagline || inDesc || inFeatures;
     });
-  }, [searchQuery, selectedCategory]);
+  }, [appsList, searchQuery, selectedCategory]);
 
   const handleResetFilters = () => {
     setSearchQuery('');
@@ -204,7 +219,7 @@ export const AppStore = ({ onNavigate }) => {
                 <div className={styles.counterReadout}>
                   <Terminal size={14} />
                   <span>
-                    LISTED: <strong>{filteredApps.length}</strong> / {appsData.length} APPLICATIONS
+                    LISTED: <strong>{filteredApps.length}</strong> / {appsList.length} APPLICATIONS
                   </span>
                 </div>
               </div>

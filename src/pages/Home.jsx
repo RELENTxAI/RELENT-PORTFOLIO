@@ -39,6 +39,7 @@ import siteConfig from '../data/siteConfig';
 import projectsData from '../data/projectsData';
 import appsData from '../data/appsData';
 import skillsData from '../data/skillsData';
+import { projectsService, appsService } from '../lib/supabase';
 
 import styles from './Home.module.css';
 
@@ -53,10 +54,26 @@ const HOME_NAV_ITEMS = [
 
 export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => {
   const [activeSection, setActiveSection] = useState(initialAnchor || 'home');
+  const [liveProjects, setLiveProjects] = useState(projectsData);
+  const [liveApps, setLiveApps] = useState(appsData);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [contactMessage, setContactMessage] = useState('');
+
+  // Fetch live published data if configured (safe fallback to static)
+  useEffect(() => {
+    let isMounted = true;
+    projectsService.getPublicProjects().then((data) => {
+      if (isMounted && data) setLiveProjects(data);
+    }).catch(() => {});
+
+    appsService.getPublicApps().then((data) => {
+      if (isMounted && data && data.length > 0) setLiveApps(data);
+    }).catch(() => {});
+
+    return () => { isMounted = false; };
+  }, []);
 
   // Scroll to initial anchor if specified
   useEffect(() => {
@@ -368,9 +385,9 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
               />
             </ScrollReveal>
 
-            {projectsData.length > 0 ? (
+            {liveProjects.length > 0 ? (
               <div className={styles.projectsGrid}>
-                {projectsData.map((project, idx) => (
+                {liveProjects.map((project, idx) => (
                   <ScrollReveal key={project.id} direction="up" delay={idx * 100}>
                     <TiltCard>
                       <Card
@@ -484,7 +501,7 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
 
             <div className={styles.appsGrid}>
               {/* Klyro Featured Card */}
-              {appsData.map((app) => (
+              {liveApps.map((app) => (
                 <ScrollReveal key={app.id} direction="up" delay={100}>
                   <TiltCard>
                     <HUDFrame

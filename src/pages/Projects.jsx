@@ -13,22 +13,37 @@ import TiltCard from '../components/motion/TiltCard';
 import TextScramble from '../components/motion/TextScramble';
 
 import { projectsData, projectCategories } from '../data/projectsData';
+import { projectsService } from '../lib/supabase';
 import styles from './Projects.module.css';
 
 export const Projects = ({ onNavigate }) => {
+  const [projectsList, setProjectsList] = useState(projectsData);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  // Scroll to top on mount
+  // Scroll to top on mount & fetch published projects
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    let isMounted = true;
+    projectsService.getPublicProjects().then((data) => {
+      if (isMounted && data) {
+        setProjectsList(data);
+      }
+    }).catch((err) => {
+      console.warn('Projects service fetch notice:', err);
+    });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   // Filtered projects computation
   const filteredProjects = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
 
-    return projectsData.filter((item) => {
+    return projectsList.filter((item) => {
       // Category match
       const categoryMatch =
         selectedCategory === 'All' || item.category === selectedCategory;
@@ -39,7 +54,7 @@ export const Projects = ({ onNavigate }) => {
       // Search match across multiple fields
       const inTitle = item.title?.toLowerCase().includes(q);
       const inSubtitle = item.subtitle?.toLowerCase().includes(q);
-      const inDesc = (item.shortDescription || item.description || '')
+      const inDesc = (item.short_description || item.shortDescription || item.description || '')
         .toLowerCase()
         .includes(q);
       const inTags = (item.tags || []).some((tag) =>
@@ -49,7 +64,7 @@ export const Projects = ({ onNavigate }) => {
 
       return inTitle || inSubtitle || inDesc || inTags || inCategory;
     });
-  }, [searchQuery, selectedCategory]);
+  }, [projectsList, searchQuery, selectedCategory]);
 
   const handleResetFilters = () => {
     setSearchQuery('');
@@ -132,7 +147,7 @@ export const Projects = ({ onNavigate }) => {
                 <div className={styles.counterReadout}>
                   <Terminal size={14} />
                   <span>
-                    SHOWING <strong>{filteredProjects.length}</strong> / {projectsData.length} PROJECTS
+                    SHOWING <strong>{filteredProjects.length}</strong> / {projectsList.length} PROJECTS
                   </span>
                 </div>
               </div>
@@ -176,7 +191,7 @@ export const Projects = ({ onNavigate }) => {
                   </ScrollReveal>
                 ))}
               </div>
-            ) : projectsData.length === 0 ? (
+            ) : projectsList.length === 0 ? (
               /* Premium Empty State: No public projects published yet */
               <div className={styles.emptyState}>
                 <HUDFrame label="PROJECT ARCHIVE // STANDBY" cornerMarks accent>

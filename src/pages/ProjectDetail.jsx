@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   ArrowLeft, 
   FolderGit2, 
@@ -23,16 +23,30 @@ import TiltCard from '../components/motion/TiltCard';
 import TextScramble from '../components/motion/TextScramble';
 
 import { projectsData } from '../data/projectsData';
+import { projectsService } from '../lib/supabase';
 import styles from './ProjectDetail.module.css';
 
 export const ProjectDetail = ({ slug, onNavigate }) => {
-  // Find project by slug or id
-  const project = projectsData.find(
-    (p) => p.slug === slug || p.id === slug
+  // Find project by slug or id (with async Supabase lookup)
+  const [project, setProject] = useState(() => 
+    projectsData.find((p) => p.slug === slug || p.id === slug) || null
   );
 
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    let isMounted = true;
+    projectsService.getPublicProjectBySlug(slug).then((data) => {
+      if (isMounted && data) {
+        setProject(data);
+      }
+    }).catch((err) => {
+      console.warn('Project detail lookup notice:', err);
+    });
+
+    return () => {
+      isMounted = false;
+    };
   }, [slug]);
 
   const handleBackToProjects = (e) => {

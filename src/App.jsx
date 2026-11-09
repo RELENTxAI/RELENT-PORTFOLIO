@@ -5,6 +5,9 @@ import ProjectDetail from './pages/ProjectDetail';
 import AppStore from './pages/AppStore';
 import AppDetail from './pages/AppDetail';
 import FoundationPreview from './pages/FoundationPreview';
+import AdminLogin from './pages/admin/AdminLogin';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import CustomCursor from './components/motion/CustomCursor';
 import BackgroundEngine from './components/motion/BackgroundEngine';
 
@@ -17,9 +20,19 @@ import BackgroundEngine from './components/motion/BackgroundEngine';
  * - #/apps => Personal App Store view
  * - #/apps/:slug => Dedicated App Detail view
  * - #/preview => Phase 1 Foundation Preview view
+ * - #/admin, #/admin/login => Admin Login Gateway
+ * - #/admin/dashboard => Admin Command Dashboard (Protected)
  */
 const parseHash = (hash) => {
   const clean = hash.replace(/^#\/?/, '').trim();
+
+  if (clean === 'admin' || clean === 'admin/login') {
+    return { view: 'admin-login', slug: null, anchor: null };
+  }
+
+  if (clean === 'admin/dashboard') {
+    return { view: 'admin-dashboard', slug: null, anchor: null };
+  }
 
   if (clean === 'preview') {
     return { view: 'preview', slug: null, anchor: null };
@@ -50,7 +63,29 @@ const parseHash = (hash) => {
   return { view: 'home', slug: null, anchor };
 };
 
-export const App = () => {
+// Protected Admin View wrapper
+const AdminProtected = ({ onNavigate }) => {
+  const { user, isAdmin, loading, isConfigured } = useAuth();
+
+  if (loading) {
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--color-primary-bright)' }}>
+          [VERIFYING SERVER CREDENTIALS...]
+        </span>
+      </div>
+    );
+  }
+
+  // If Supabase is not configured yet or user is not logged in / not admin, show AdminLogin
+  if (!isConfigured || !user || !isAdmin) {
+    return <AdminLogin onNavigate={onNavigate} />;
+  }
+
+  return <AdminDashboard onNavigate={onNavigate} />;
+};
+
+export const AppContent = () => {
   const [routeState, setRouteState] = useState(() =>
     parseHash(window.location.hash)
   );
@@ -91,6 +126,10 @@ export const App = () => {
   // Render the active view
   const renderView = () => {
     switch (routeState.view) {
+      case 'admin-login':
+        return <AdminLogin onNavigate={navigate} />;
+      case 'admin-dashboard':
+        return <AdminProtected onNavigate={navigate} />;
       case 'projects':
         return <Projects onNavigate={navigate} />;
       case 'project-detail':
@@ -112,6 +151,8 @@ export const App = () => {
         );
     }
   };
+
+  const isAdminRoute = routeState.view === 'admin-login' || routeState.view === 'admin-dashboard';
 
   return (
     <>
@@ -221,6 +262,26 @@ export const App = () => {
 
         <button
           type="button"
+          onClick={() => navigate(isAdminRoute ? 'home' : 'admin')}
+          style={{
+            background: isAdminRoute ? '#22c55e' : 'transparent',
+            color: isAdminRoute ? '#050505' : 'var(--color-primary-bright)',
+            border: '1px solid rgba(255, 106, 0, 0.3)',
+            borderRadius: '2px',
+            padding: '2px 8px',
+            fontSize: '11px',
+            fontWeight: 700,
+            cursor: 'pointer',
+            fontFamily: 'var(--font-mono)',
+            transition: 'all 150ms ease'
+          }}
+          data-cursor="interactive"
+        >
+          ADMIN
+        </button>
+
+        <button
+          type="button"
           onClick={() => navigate('preview')}
           style={{
             background: routeState.view === 'preview' ? 'var(--color-primary)' : 'transparent',
@@ -242,5 +303,11 @@ export const App = () => {
     </>
   );
 };
+
+export const App = () => (
+  <AuthProvider>
+    <AppContent />
+  </AuthProvider>
+);
 
 export default App;

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   ArrowLeft, 
   Smartphone, 
@@ -26,13 +26,29 @@ import TextScramble from '../components/motion/TextScramble';
 import TravelingBeam from '../components/motion/TravelingBeam';
 
 import { appsData } from '../data/appsData';
+import { appsService } from '../lib/supabase';
 import styles from './AppDetail.module.css';
 
 export const AppDetail = ({ slug, onNavigate }) => {
-  const app = appsData.find((a) => a.slug === slug || a.id === slug);
+  const [app, setApp] = useState(() => 
+    appsData.find((a) => a.slug === slug || a.id === slug) || null
+  );
 
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    let isMounted = true;
+    appsService.getPublicAppBySlug(slug).then((data) => {
+      if (isMounted && data) {
+        setApp(data);
+      }
+    }).catch((err) => {
+      console.warn('App lookup notice:', err);
+    });
+
+    return () => {
+      isMounted = false;
+    };
   }, [slug]);
 
   const handleBackToApps = (e) => {
