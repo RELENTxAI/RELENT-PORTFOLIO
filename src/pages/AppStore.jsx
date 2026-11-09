@@ -25,6 +25,9 @@ import ScrollReveal from '../components/motion/ScrollReveal';
 import TiltCard from '../components/motion/TiltCard';
 import TextScramble from '../components/motion/TextScramble';
 import TravelingBeam from '../components/motion/TravelingBeam';
+import StaggerContainer from '../components/motion/StaggerContainer';
+import StaggerItem from '../components/motion/StaggerItem';
+import { useSound } from '../context/SoundContext';
 
 import { appsData, appCategories } from '../data/appsData';
 import { appsService } from '../lib/supabase';
@@ -34,6 +37,7 @@ export const AppStore = ({ onNavigate }) => {
   const [appsList, setAppsList] = useState(appsData);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const { play } = useSound();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -236,7 +240,11 @@ export const AppStore = ({ onNavigate }) => {
                       <button
                         key={cat}
                         type="button"
-                        onClick={() => setSelectedCategory(cat)}
+                        onClick={() => {
+                          play('click');
+                          setSelectedCategory(cat);
+                        }}
+                        onMouseEnter={() => play('hover')}
                         className={`${styles.categoryBtn} ${isSelected ? styles.categoryBtnActive : ''}`}
                         aria-pressed={isSelected}
                         data-cursor="interactive"
@@ -251,15 +259,21 @@ export const AppStore = ({ onNavigate }) => {
 
             {/* Apps Listing Grid */}
             {filteredApps.length > 0 ? (
-              <div className={styles.grid}>
+              <StaggerContainer className={styles.grid} stepDelay={80}>
                 {filteredApps.map((app, idx) => (
-                  <ScrollReveal key={app.id} direction="up" delay={idx * 80}>
+                  <StaggerItem key={app.id} index={idx}>
                     <TiltCard>
-                      <AppCard app={app} onSelect={handleSelectApp} />
+                      <AppCard
+                        app={app}
+                        onSelect={(slug) => {
+                          play('click');
+                          handleSelectApp(slug);
+                        }}
+                      />
                     </TiltCard>
-                  </ScrollReveal>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerContainer>
             ) : (
               /* Empty Search State */
               <div className={styles.emptyState}>

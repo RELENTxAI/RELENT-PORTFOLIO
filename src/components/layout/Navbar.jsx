@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Volume2, VolumeX } from 'lucide-react';
 import Container from './Container';
+import { useSound } from '../../context/SoundContext';
 import styles from './Navbar.module.css';
 
 export const Navbar = ({
@@ -17,6 +18,7 @@ export const Navbar = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { soundEnabled, toggleSound, play } = useSound();
 
   // Scroll listener for enhanced header backdrop
   useEffect(() => {
@@ -97,7 +99,11 @@ export const Navbar = ({
                       href={item.href}
                       className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
                       aria-current={isActive ? 'page' : undefined}
-                      onClick={() => handleLinkClick(item.id)}
+                      onClick={() => {
+                        play('click');
+                        handleLinkClick(item.id);
+                      }}
+                      onMouseEnter={() => play('hover')}
                       data-cursor="interactive"
                     >
                       {item.label}
@@ -108,8 +114,20 @@ export const Navbar = ({
             </ul>
           </nav>
 
-          {/* Header Action Indicator */}
+          {/* Header Action Indicator & Sound Toggle */}
           <div className={styles.navActions}>
+            <button
+              type="button"
+              className={`${styles.soundToggle} ${soundEnabled ? styles.soundToggleActive : ''}`}
+              onClick={toggleSound}
+              aria-label={soundEnabled ? 'Disable UI Audio' : 'Enable UI Audio'}
+              title={soundEnabled ? 'Sound is enabled (Click to mute)' : 'Sound is muted (Click to enable)'}
+              data-cursor="interactive"
+            >
+              {soundEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
+              <span>{soundEnabled ? 'AUDIO: ON' : 'AUDIO: OFF'}</span>
+            </button>
+
             <div className={styles.badgePill}>
               <span className={styles.badgeDot} aria-hidden="true" />
               <span>SYS // OPERATIONAL</span>
@@ -138,9 +156,21 @@ export const Navbar = ({
           aria-modal="true"
           aria-label="Mobile Navigation"
         >
-          <div className={styles.badgePill} style={{ marginBottom: 'var(--space-4)' }}>
-            <span className={styles.badgeDot} aria-hidden="true" />
-            <span>SYS // ONLINE NAVIGATION</span>
+          <div style={{ display: 'flex', gap: '8px', marginBottom: 'var(--space-4)', width: '100%' }}>
+            <div className={styles.badgePill} style={{ flex: 1, justifyContent: 'center' }}>
+              <span className={styles.badgeDot} aria-hidden="true" />
+              <span>SYS // ONLINE</span>
+            </div>
+            <button
+              type="button"
+              className={`${styles.soundToggle} ${soundEnabled ? styles.soundToggleActive : ''}`}
+              onClick={toggleSound}
+              style={{ flex: 1, justifyContent: 'center' }}
+              aria-label={soundEnabled ? 'Disable UI Audio' : 'Enable UI Audio'}
+            >
+              {soundEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
+              <span>{soundEnabled ? 'AUDIO: ON' : 'AUDIO: OFF'}</span>
+            </button>
           </div>
           {items.map((item) => {
             const isActive = activeSection === item.id;
@@ -150,7 +180,10 @@ export const Navbar = ({
                 href={item.href}
                 className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
                 aria-current={isActive ? 'page' : undefined}
-                onClick={() => handleLinkClick(item.id)}
+                onClick={() => {
+                  play('click');
+                  handleLinkClick(item.id);
+                }}
               >
                 {item.label}
               </a>

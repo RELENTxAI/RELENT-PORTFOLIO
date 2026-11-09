@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { Volume2, VolumeX } from 'lucide-react';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
 import ProjectDetail from './pages/ProjectDetail';
@@ -8,6 +9,7 @@ import FoundationPreview from './pages/FoundationPreview';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { SoundProvider, useSound } from './context/SoundContext';
 import CustomCursor from './components/motion/CustomCursor';
 import BackgroundEngine from './components/motion/BackgroundEngine';
 
@@ -91,12 +93,14 @@ export const AppContent = () => {
   );
 
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const { soundEnabled, toggleSound, play } = useSound();
 
   // Synchronize hash routing
   useEffect(() => {
     const handleHashChange = () => {
       const parsed = parseHash(window.location.hash);
       setIsTransitioning(true);
+      play('transition');
 
       setTimeout(() => {
         setRouteState(parsed);
@@ -116,12 +120,13 @@ export const AppContent = () => {
 
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
+  }, [play]);
 
   const navigate = useCallback((path) => {
+    play('click');
     const formatted = path.startsWith('#') ? path : `#/${path.replace(/^\//, '')}`;
     window.location.hash = formatted;
-  }, []);
+  }, [play]);
 
   // Render the active view
   const renderView = () => {
@@ -279,6 +284,34 @@ export const AppContent = () => {
         >
           SPECS
         </button>
+
+        <span style={{ color: 'var(--color-border)', margin: '0 2px' }}>|</span>
+
+        <button
+          type="button"
+          onClick={toggleSound}
+          style={{
+            background: soundEnabled ? 'rgba(255, 106, 0, 0.2)' : 'transparent',
+            color: soundEnabled ? 'var(--color-primary-bright)' : 'var(--color-text-muted)',
+            border: '1px solid ' + (soundEnabled ? 'var(--color-primary)' : 'rgba(255, 255, 255, 0.1)'),
+            borderRadius: '2px',
+            padding: '2px 6px',
+            fontSize: '10px',
+            fontWeight: 700,
+            cursor: 'pointer',
+            fontFamily: 'var(--font-mono)',
+            transition: 'all 150ms ease',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px'
+          }}
+          data-cursor="interactive"
+          aria-label={soundEnabled ? 'Disable UI Audio' : 'Enable UI Audio'}
+          title={soundEnabled ? 'Sound enabled (Click to mute)' : 'Sound muted (Click to enable)'}
+        >
+          {soundEnabled ? <Volume2 size={11} /> : <VolumeX size={11} />}
+          <span>{soundEnabled ? 'AUDIO' : 'MUTED'}</span>
+        </button>
       </aside>
     </>
   );
@@ -286,7 +319,9 @@ export const AppContent = () => {
 
 export const App = () => (
   <AuthProvider>
-    <AppContent />
+    <SoundProvider>
+      <AppContent />
+    </SoundProvider>
   </AuthProvider>
 );
 

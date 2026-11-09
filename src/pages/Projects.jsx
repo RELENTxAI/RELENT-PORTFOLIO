@@ -11,6 +11,9 @@ import ProjectCard from '../components/project/ProjectCard';
 import ScrollReveal from '../components/motion/ScrollReveal';
 import TiltCard from '../components/motion/TiltCard';
 import TextScramble from '../components/motion/TextScramble';
+import StaggerContainer from '../components/motion/StaggerContainer';
+import StaggerItem from '../components/motion/StaggerItem';
+import { useSound } from '../context/SoundContext';
 
 import { projectsData, projectCategories } from '../data/projectsData';
 import { projectsService } from '../lib/supabase';
@@ -20,6 +23,7 @@ export const Projects = ({ onNavigate }) => {
   const [projectsList, setProjectsList] = useState(projectsData);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const { play } = useSound();
 
   // Scroll to top on mount & fetch published projects
   useEffect(() => {
@@ -164,7 +168,11 @@ export const Projects = ({ onNavigate }) => {
                       <button
                         key={cat}
                         type="button"
-                        onClick={() => setSelectedCategory(cat)}
+                        onClick={() => {
+                          play('click');
+                          setSelectedCategory(cat);
+                        }}
+                        onMouseEnter={() => play('hover')}
                         className={`${styles.categoryBtn} ${isSelected ? styles.categoryBtnActive : ''}`}
                         aria-pressed={isSelected}
                         data-cursor="interactive"
@@ -179,18 +187,21 @@ export const Projects = ({ onNavigate }) => {
 
             {/* Projects Grid or Premium Empty State */}
             {filteredProjects.length > 0 ? (
-              <div className={styles.grid}>
+              <StaggerContainer className={styles.grid} stepDelay={75}>
                 {filteredProjects.map((project, idx) => (
-                  <ScrollReveal key={project.id} direction="up" delay={idx * 80}>
+                  <StaggerItem key={project.id} index={idx}>
                     <TiltCard>
                       <ProjectCard
                         project={project}
-                        onSelect={handleSelectProject}
+                        onSelect={(slug) => {
+                          play('click');
+                          handleSelectProject(slug);
+                        }}
                       />
                     </TiltCard>
-                  </ScrollReveal>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerContainer>
             ) : projectsList.length === 0 ? (
               /* Premium Empty State: No public projects published yet */
               <div className={styles.emptyState}>

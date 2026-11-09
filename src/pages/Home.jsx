@@ -34,6 +34,11 @@ import TiltCard from '../components/motion/TiltCard';
 import TextScramble from '../components/motion/TextScramble';
 import TravelingBeam from '../components/motion/TravelingBeam';
 import SectionConnector from '../components/motion/SectionConnector';
+import TextReveal from '../components/motion/TextReveal';
+import StaggerContainer from '../components/motion/StaggerContainer';
+import StaggerItem from '../components/motion/StaggerItem';
+import MagneticElement from '../components/motion/MagneticElement';
+import { useSound } from '../context/SoundContext';
 
 import siteConfig from '../data/siteConfig';
 import projectsData from '../data/projectsData';
@@ -60,6 +65,7 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [contactMessage, setContactMessage] = useState('');
+  const { play } = useSound();
 
   // Fetch live published data if configured (safe fallback to static)
   useEffect(() => {
@@ -127,6 +133,7 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
   };
 
   const scrollToSection = (id) => {
+    play('click');
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
@@ -172,23 +179,27 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
                 </div>
 
                 <div className={styles.heroButtonsReveal}>
-                  <Button
-                    variant="primary"
-                    magnetic={true}
-                    rightIcon={<ArrowRight size={16} />}
-                    onClick={() => scrollToSection('projects')}
-                  >
-                    Explore Projects
-                  </Button>
+                  <MagneticElement strength={0.2} maxOffset={8}>
+                    <Button
+                      variant="primary"
+                      rightIcon={<ArrowRight size={16} />}
+                      onClick={() => scrollToSection('projects')}
+                      onMouseEnter={() => play('hover')}
+                    >
+                      Explore Projects
+                    </Button>
+                  </MagneticElement>
 
-                  <Button
-                    variant="secondary"
-                    magnetic={true}
-                    rightIcon={<Smartphone size={16} />}
-                    onClick={() => scrollToSection('apps')}
-                  >
-                    My Apps Store
-                  </Button>
+                  <MagneticElement strength={0.2} maxOffset={8}>
+                    <Button
+                      variant="secondary"
+                      rightIcon={<Smartphone size={16} />}
+                      onClick={() => scrollToSection('apps')}
+                      onMouseEnter={() => play('hover')}
+                    >
+                      My Apps Store
+                    </Button>
+                  </MagneticElement>
                 </div>
 
                 <div className={styles.heroMetaReveal}>
@@ -339,9 +350,9 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
               />
             </ScrollReveal>
 
-            <div className={styles.skillsGrid}>
+            <StaggerContainer className={styles.skillsGrid} stepDelay={80}>
               {skillsData.map((domain, idx) => (
-                <ScrollReveal key={domain.id} direction="up" delay={idx * 80}>
+                <StaggerItem key={domain.id} index={idx}>
                   <TiltCard>
                     <Card
                       title={domain.category}
@@ -360,9 +371,9 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
                       </div>
                     </Card>
                   </TiltCard>
-                </ScrollReveal>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </Container>
         </section>
 
@@ -499,10 +510,10 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
               />
             </ScrollReveal>
 
-            <div className={styles.appsGrid}>
+            <StaggerContainer className={styles.appsGrid} stepDelay={100}>
               {/* Klyro Featured Card */}
-              {liveApps.map((app) => (
-                <ScrollReveal key={app.id} direction="up" delay={100}>
+              {liveApps.map((app, idx) => (
+                <StaggerItem key={app.id} index={idx}>
                   <TiltCard>
                     <HUDFrame
                       label="FEATURED APPLICATION // IN DEVELOPMENT"
@@ -566,9 +577,9 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
                       </div>
                     </HUDFrame>
                   </TiltCard>
-                </ScrollReveal>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
 
             <div style={{ marginTop: 'var(--space-8)', textAlign: 'center' }}>
               <Button
