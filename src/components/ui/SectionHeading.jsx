@@ -1,5 +1,6 @@
 import React from 'react';
 import TechnicalLabel from './TechnicalLabel';
+import TextReveal from '../motion/TextReveal';
 import styles from './SectionHeading.module.css';
 
 export const SectionHeading = ({
@@ -27,8 +28,8 @@ export const SectionHeading = ({
       </div>
 
       <h2 className={styles.title}>
-        {title}
-        {titleAccent && <span className={styles.titleAccent}> {titleAccent}</span>}
+        <TextReveal text={title} initialDelay={100} />
+        {titleAccent && <TextReveal text={` ${titleAccent}`} className={styles.titleAccent} initialDelay={250} />}
       </h2>
 
       {description && <p className={styles.description}>{description}</p>}

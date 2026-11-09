@@ -1,25 +1,28 @@
 .textRevealWrapper {
-  display: inline;
+  display: inline-block;
+  vertical-align: top;
 }
 
 .wordSpan {
   display: inline-block;
-  white-space: pre;
+  white-space: pre-wrap;
   opacity: 0;
-  filter: blur(8px);
-  transform: translateY(14px);
-  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
-              filter 600ms cubic-bezier(0.16, 1, 0.3, 1),
-              transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  filter: blur(10px);
+  transform: translateY(20px);
+  transition: 
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, filter, transform;
 }
 
 .revealed .wordSpan {
-  opacity: 1;
-  filter: blur(0px);
-  transform: translateY(0);
+  opacity: 1 !important;
+  filter: blur(0px) !important;
+  transform: translateY(0) !important;
 }
 
+/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .wordSpan {
     opacity: 1 !important;

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { playSound } from '../lib/soundEngine';
+import { initAudio, playSound } from '../lib/soundEngine';
 
 const SoundContext = createContext({
   soundEnabled: false,
@@ -23,21 +23,23 @@ export const SoundProvider = ({ children }) => {
     }
   }, []);
 
-  const toggleSound = useCallback(() => {
-    setSoundEnabled((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem(STORAGE_KEY, String(next));
-      } catch {
-        // Ignore
-      }
-      if (next) {
-        // Immediate acoustic feedback upon enabling
-        playSound('switch');
-      }
-      return next;
-    });
-  }, []);
+  const toggleSound = useCallback(async () => {
+    const nextState = !soundEnabled;
+    setSoundEnabled(nextState);
+
+    try {
+      localStorage.setItem(STORAGE_KEY, String(nextState));
+    } catch {
+      // Ignore storage errors
+    }
+
+    if (nextState) {
+      // Unlock AudioContext directly within user gesture stack
+      await initAudio();
+      // Play affirmative chime
+      await playSound('switch');
+    }
+  }, [soundEnabled]);
 
   const play = useCallback((type = 'click') => {
     if (!soundEnabled) return;

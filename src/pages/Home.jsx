@@ -166,16 +166,15 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
 
                 <div className={styles.heroTitleReveal}>
                   <h1 className={styles.heroTitle}>
-                    RUDRA <br />
-                    <span className={styles.titlePrakash}>PRAKASH</span>
+                    <TextReveal text="RUDRA" initialDelay={100} staggerMs={40} />
+                    <br />
+                    <TextReveal text="PRAKASH" className={styles.titlePrakash} initialDelay={280} staggerMs={40} />
                   </h1>
-                  <p className={styles.heroRole}>{siteConfig.roleHeadline}</p>
+                  <TextReveal as="p" text={siteConfig.roleHeadline} className={styles.heroRole} initialDelay={480} staggerMs={30} />
                 </div>
 
                 <div className={styles.heroDescReveal}>
-                  <p className={styles.heroMission}>
-                    "{siteConfig.tagline}"
-                  </p>
+                  <TextReveal as="p" text={`"${siteConfig.tagline}"`} className={styles.heroMission} initialDelay={700} staggerMs={20} />
                 </div>
 
                 <div className={styles.heroButtonsReveal}>
