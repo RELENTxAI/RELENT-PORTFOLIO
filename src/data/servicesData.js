@@ -11,7 +11,9 @@ export const SERVICE_CONFIG = {
   subheadline: 'From business websites to premium digital experiences, RELENT builds websites designed to make your brand stand out.',
   trustText: 'Custom-designed. Mobile-ready. Built for your business.',
   whatsappNumber: '8908425487',
-  whatsappInternational: '91908425487',
+  whatsappInternational: '918908425487',
+  whatsappUrl: 'https://wa.me/918908425487',
+  whatsappFormatted: '+91 8908425487',
   couponCode: 'RUDRA107',
   couponDiscountPercent: 100,
   couponMaxSlots: 10,
@@ -20,16 +22,27 @@ export const SERVICE_CONFIG = {
   offerBadge: '100% OFF — First 10 Customers'
 };
 
+/**
+ * Generate a canonical, URL-encoded WhatsApp click-to-chat URL
+ * @param {string} [message] Prefilled message string
+ * @returns {string} Fully formatted https://wa.me/918908425487 URL
+ */
+export const getWhatsAppUrl = (message = '') => {
+  const base = `https://wa.me/${SERVICE_CONFIG.whatsappInternational}`;
+  if (!message) return base;
+  return `${base}?text=${encodeURIComponent(message)}`;
+};
+
 export const SERVICE_PLANS = [
   {
     id: 'code-package',
-    title: 'Code Package',
+    title: 'Code ZIP',
     tagline: 'Own Your Website',
     price: 999,
     formattedPrice: '₹999',
     badge: null,
     isPopular: false,
-    description: 'Get a custom-built website with complete source code, ready for your own hosting.',
+    description: 'Get a custom-built website with complete source code delivered as a ready-to-deploy ZIP package. No hosting included.',
     features: [
       { text: 'Custom website design', included: true },
       { text: 'Responsive desktop, tablet, and mobile layout', included: true },
@@ -41,12 +54,12 @@ export const SERVICE_PLANS = [
       { text: 'No hosting included', included: false, notice: 'Host on your own infrastructure' },
       { text: 'No ongoing maintenance included', included: false }
     ],
-    ctaText: 'Select Code Package',
-    notes: 'Source code delivered as a ready-to-deploy ZIP package. You retain full ownership.'
+    ctaText: 'Contact on WhatsApp',
+    notes: 'Source code delivered as a ready-to-deploy ZIP package. No hosting included. You retain full ownership.'
   },
   {
     id: 'hosted-website',
-    title: 'Hosted Website',
+    title: 'Hosting',
     tagline: 'Go Live',
     price: 2999,
     formattedPrice: '₹2,999',
@@ -54,7 +67,7 @@ export const SERVICE_PLANS = [
     isPopular: true,
     description: 'Get your custom website deployed and accessible online.',
     features: [
-      { text: 'Everything included in Code Package', included: true, highlight: true },
+      { text: 'Everything included in Code ZIP', included: true, highlight: true },
       { text: 'Website deployment', included: true },
       { text: 'Hosting setup on suitable free hosting platform, where eligible', included: true },
       { text: 'Live website URL', included: true },
@@ -63,21 +76,21 @@ export const SERVICE_PLANS = [
       { text: 'Website launch support', included: true },
       { text: 'No ongoing maintenance included', included: false }
     ],
-    ctaText: 'Select Hosted Plan',
+    ctaText: 'Contact on WhatsApp',
     notes: 'Custom domains, paid hosting, and third-party services may require separate payment.'
   },
   {
     id: 'hosting-maintenance',
-    title: 'Hosting + Maintenance',
+    title: 'Hosting + Daily Checks & Maintenance',
     tagline: 'Stay Online',
     price: 3499,
     formattedPrice: '₹3,499',
     badge: 'BEST VALUE',
     isPopular: false,
-    description: 'Launch your website with hosting setup and ongoing basic technical monitoring.',
-    maintenanceDuration: '30 days after launch',
+    description: 'Launch your website with hosting setup, 30 days of daily automated availability checks & technical maintenance.',
+    maintenanceDuration: '30 days',
     features: [
-      { text: 'Everything included in Hosted Website', included: true, highlight: true },
+      { text: 'Everything included in Hosting plan', included: true, highlight: true },
       { text: 'Hosting setup', included: true },
       { text: 'Daily automated website availability checks, where technically supported', included: true },
       { text: 'Basic uptime monitoring', included: true },
@@ -86,8 +99,8 @@ export const SERVICE_PLANS = [
       { text: 'Maintenance support for 30 days after launch', included: true, highlight: true },
       { text: 'WhatsApp support for service-related issues', included: true }
     ],
-    ctaText: 'Select Maintenance Plan',
-    notes: '₹3,499 includes 30 days of maintenance from launch date. Major redesigns, new features, paid third-party services, and domain renewals cost extra. Package does not renew automatically.'
+    ctaText: 'Contact on WhatsApp',
+    notes: '₹3,499 includes 30 days of daily checks and maintenance from launch date. Major redesigns, new features, paid third-party services, and domain renewals cost extra. Package does not renew automatically.'
   }
 ];
 

@@ -23,6 +23,17 @@ export const Footer = () => {
                 Services
               </a>
               <span className={styles.separator}>•</span>
+              <a
+                href="https://wa.me/918908425487"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.footerLink}
+                data-cursor="interactive"
+                title="Chat with Rudra on WhatsApp"
+              >
+                WhatsApp
+              </a>
+              <span className={styles.separator}>•</span>
               <a href="#/privacy" className={styles.footerLink} data-cursor="interactive">
                 Privacy Policy
               </a>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Send, CheckCircle2, ShieldCheck, Loader2, ExternalLink, AlertTriangle } from 'lucide-react';
+import { Send, CheckCircle2, ShieldCheck, Loader2, ExternalLink, AlertTriangle, MessageCircle } from 'lucide-react';
 import { servicesService } from '../../lib/supabase';
-import { SERVICE_CONFIG } from '../../data/servicesData';
+import { SERVICE_CONFIG, getWhatsAppUrl } from '../../data/servicesData';
 import { useSound } from '../../context/SoundContext';
 import styles from './OrderSummary.module.css';
 
@@ -22,42 +22,11 @@ export const OrderSummary = ({
 
   const buildWhatsAppMessage = (ref = null) => {
     if (isCouponActive) {
-      if (plan.id === 'hosting-maintenance') {
-        return `Hello RELENT! I am interested in the Hosting + Maintenance plan.
-
-Selected Plan: ${plan.title}
-Plan ID: ${plan.id}
-Original Price: ${plan.formattedPrice}
-Coupon Code: ${appliedCoupon.code}
-Discount: 100%
-Final Price: ₹0
-Maintenance Duration: 30 days after launch${ref ? `\nRedemption Reference: ${ref}` : ''}
-
-Please confirm my offer and share the next steps.`;
-      }
-
-      return `Hello RELENT! I want to redeem the ${appliedCoupon.code} launch offer.
-
-Selected Plan: ${plan.title}
-Plan ID: ${plan.id}
-Original Price: ${plan.formattedPrice}
-Coupon Code: ${appliedCoupon.code}
-Discount: 100%
-Discount Amount: ${plan.formattedPrice}
-Final Price: ₹0${ref ? `\nRedemption Reference: ${ref}` : ''}
-
-Please confirm my offer and share the next steps.`;
+      const refSuffix = ref ? `\nRedemption Reference: ${ref}` : '';
+      return `Hello RELENT, I am interested in the ${plan.title} plan priced at ₹0 with launch coupon ${appliedCoupon.code} (Regular ${plan.formattedPrice}).${refSuffix}\nPlease share the next steps.`;
     }
 
-    return `Hello RELENT! I am interested in your Website Development Services.
-
-Selected Plan: ${plan.title}
-Plan ID: ${plan.id}
-Original Price: ${plan.formattedPrice}
-Coupon: None
-Final Price: ${plan.formattedPrice}
-
-Please share the next steps.`;
+    return `Hello RELENT, I am interested in the ${plan.title} plan priced at ${plan.formattedPrice}. Please share the next steps.`;
   };
 
   const handleProceedToWhatsApp = async () => {
@@ -72,29 +41,29 @@ Please share the next steps.`;
       try {
         const result = await servicesService.reserveCoupon(appliedCoupon.code, plan.id);
 
-        if (!result.success) {
+        if (result && result.success) {
+          reference = result.reference;
+        } else if (result && result.error === 'COUPON_EXHAUSTED') {
           setIsProcessing(false);
           setReservationError(
-            result.message || 'The promotional offer has reached its 10-customer limit. Please continue at regular price or choose another plan.'
+            'The promotional offer has reached its 10-customer limit. Please continue at regular price or choose another plan.'
           );
           play('error');
           if (onReservationFailed) onReservationFailed();
           return;
+        } else {
+          // If offline or reservation unavailable, fall back to manual verification without blocking user
+          console.warn('Coupon auto-reservation notice:', result?.message);
+          reference = result?.reference || 'MANUAL-VERIFICATION';
         }
-
-        reference = result.reference;
       } catch (err) {
-        console.error('Reservation error:', err);
-        setIsProcessing(false);
-        setReservationError('Unable to reserve promotional slot right now. Please try again or reach out on WhatsApp.');
-        play('error');
-        return;
+        console.warn('Reservation exception, falling back to manual verification:', err);
+        reference = 'MANUAL-VERIFICATION';
       }
     }
 
     const message = buildWhatsAppMessage(reference);
-    const encodedMessage = encodeURIComponent(message);
-    const targetUrl = `https://wa.me/${SERVICE_CONFIG.whatsappInternational}?text=${encodedMessage}`;
+    const targetUrl = getWhatsAppUrl(message);
 
     setFallbackUrl(targetUrl);
     setIsProcessing(false);
@@ -102,8 +71,7 @@ Please share the next steps.`;
     try {
       const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
       if (!opened || opened.closed || typeof opened.closed === 'undefined') {
-        // Popup was blocked by browser
-        console.warn('WhatsApp window open was blocked by browser popup setting');
+        window.location.href = targetUrl;
       }
     } catch {
       window.location.href = targetUrl;

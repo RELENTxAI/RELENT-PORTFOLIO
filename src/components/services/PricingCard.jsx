@@ -1,6 +1,7 @@
 import React from 'react';
-import { Check, X, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Check, X, Sparkles, CheckCircle2, MessageCircle } from 'lucide-react';
 import { useSound } from '../../context/SoundContext';
+import { getWhatsAppUrl } from '../../data/servicesData';
 import styles from './PricingCard.module.css';
 
 export const PricingCard = ({
@@ -22,6 +23,25 @@ export const PricingCard = ({
   };
 
   const displayPrice = isCouponApplied ? '₹0' : plan.formattedPrice;
+
+  const handleButtonClick = (e) => {
+    e.stopPropagation();
+    play('click');
+    onSelect(plan.id);
+
+    const priceText = isCouponApplied ? '₹0' : plan.formattedPrice;
+    const message = `Hello RELENT, I am interested in the ${plan.title} plan priced at ${priceText}. Please share the next steps.`;
+    const targetUrl = getWhatsAppUrl(message);
+
+    try {
+      const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      if (!opened || opened.closed || typeof opened.closed === 'undefined') {
+        window.location.href = targetUrl;
+      }
+    } catch {
+      window.location.href = targetUrl;
+    }
+  };
 
   return (
     <div
@@ -106,19 +126,16 @@ export const PricingCard = ({
         ))}
       </ul>
 
-      {/* Selection CTA */}
+      {/* WhatsApp Action CTA */}
       <button
         type="button"
         className={`${styles.ctaButton} ${isSelected ? styles.ctaButtonSelected : ''}`}
-        onClick={handleSelect}
+        onClick={handleButtonClick}
+        title={`Contact on WhatsApp for ${plan.title}`}
+        aria-label={`Contact on WhatsApp for ${plan.title} plan`}
       >
-        {isSelected ? (
-          <>
-            <CheckCircle2 size={15} /> Selected Plan
-          </>
-        ) : (
-          plan.ctaText
-        )}
+        <MessageCircle size={15} />
+        <span>Contact on WhatsApp</span>
       </button>
 
       {/* Card Fine Print */}

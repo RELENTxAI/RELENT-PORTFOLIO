@@ -11,7 +11,8 @@ import {
   Cpu,
   Lock,
   Send,
-  Check
+  Check,
+  MessageCircle
 } from 'lucide-react';
 
 import Container from '../components/layout/Container';
@@ -669,6 +670,26 @@ export const Home = ({ onOpenFoundationPreview, onNavigate, initialAnchor }) => 
                           </div>
                           <div style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>
                             {siteConfig.contact.email}
+                          </div>
+                        </div>
+                      </a>
+                    )}
+
+                    {siteConfig.contact.whatsapp && (
+                      <a
+                        href={siteConfig.contact.whatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.contactChannelItem}
+                        data-cursor="interactive"
+                      >
+                        <MessageCircle size={18} color="var(--color-primary)" />
+                        <div>
+                          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>
+                            WHATSAPP // DIRECT CHAT
+                          </div>
+                          <div style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>
+                            {siteConfig.contact.whatsappNumber || '+91 8908425487'}
                           </div>
                         </div>
                       </a>

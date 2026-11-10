@@ -31,6 +31,8 @@ export const siteConfig = {
   contact: {
     email: "rudraprakash@example.com", // Editable placeholder
     location: "Odisha, India",
+    whatsapp: "https://wa.me/918908425487",
+    whatsappNumber: "+91 8908425487",
     github: "https://github.com/i7xrudra",
     twitter: "https://x.com/i7xrudra",
     linkedin: null, // Hidden until provided
